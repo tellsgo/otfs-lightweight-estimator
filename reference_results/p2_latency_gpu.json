@@ -1,0 +1,50 @@
+{
+ "device": "cuda",
+ "cpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+ "nets": {
+  "mc32": {
+   "params": 8262720,
+   "flops": 30587716096,
+   "model_channels": 32,
+   "mode": "reg",
+   "ms_th0_b1": 13.396220980212092,
+   "ms_th0_b64": 1.3666665472555906
+  },
+  "mc16": {
+   "params": 2794160,
+   "flops": 7790969344,
+   "model_channels": 16,
+   "mode": "reg",
+   "ms_th0_b1": 13.083674595691264,
+   "ms_th0_b64": 0.6719433677062625
+  },
+  "mc8": {
+   "params": 1333992,
+   "flops": 2020303360,
+   "model_channels": 8,
+   "mode": "reg",
+   "ms_th0_b1": 12.559839989989996,
+   "ms_th0_b64": 0.5460199754452333
+  }
+ },
+ "anchor": {
+  "joint": {
+   "weights_complex": 125829120,
+   "real_flops": 1006632960,
+   "ms_th0_b1": 3.1534720910713077,
+   "ms_th0_b64": 0.051304572480148636
+  },
+  "rx1": {
+   "weights_complex": 7864320,
+   "real_flops": 251658240,
+   "ms_th0_b1": 2.5641503743827343,
+   "ms_th0_b64": 0.03988951721112244
+  },
+  "rx0.25": {
+   "weights_complex": 1966080,
+   "real_flops": 62914560,
+   "ms_th0_b1": 4.209911450743675,
+   "ms_th0_b64": 0.03955536521971226
+  }
+ }
+}

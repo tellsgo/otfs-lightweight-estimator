@@ -1,0 +1,30 @@
+#!/bin/bash
+# Evaluations behind the paper, in order.  A result that already exists is skipped (delete it to recompute).
+# Run through run_all.sh (it sets ROOT and PY).  CPU-only steps use OTFS_THREADS threads (default 16).
+set -e
+cd "$ROOT/code"; R="$ROOT/runs_v21"; O="$ROOT/results/v21"
+ev() { local out="$O/$1"; shift; if [ -f "$out" ]; then echo "[skip] $(basename "$out")"; return; fi
+       echo "[eval] $(basename "$out")"; "$@" > "$out.log" 2>&1 || { echo "failed, see $out.log"; exit 1; }; }
+CPU="env CUDA_VISIBLE_DEVICES= OTFS_DEV=cpu OTFS_THREADS=${OTFS_THREADS:-16}"
+EV="$PY -m otfs5.evaluate"
+ev main_std.json $EV --out $O/main_std.json --methods ls,thr,gsomp,lmmse --nets crdmS=$R/diffS_std/best.pt,crdmA=$R/diffA_std/best.pt,regA=$R/regA_std/best.pt --steps 1t,5 --n 1024 --snrs 0,5,10,15,20 --speeds 60,120,250,375,500,650,800 --ber --splits test,unseen
+ev p1_steps.json $EV --out $O/p1_steps.json --methods lmmse --nets crdmA=$R/diffA_std/best.pt,regA=$R/regA_std/best.pt --steps 1,2,3,5,10,20,50,1t,2t,3t,5t,10t,20t,50t,1t:4,1t:8,5t:8 --n 512 --snrs 0,5,10,15,20 --speeds 500 --splits test,unseen
+# Table I: students, three seeds, students on the per-receive-antenna anchor
+ev p2_students.json $EV --out $O/p2_students.json --methods lmmse --nets mc16=$R/reg_mc16/best.pt,kd16r=$R/kd_mc16_reg/best.pt,kd16d=$R/kd_mc16_diff/best.pt,mc8=$R/reg_mc8/best.pt,kd8r=$R/kd_mc8_reg/best.pt --n 1024 --snrs 0,5,10,15,20 --speeds 60,120,250,375,500 --ber --splits test,unseen
+ev p2_seeds.json $EV --out $O/p2_seeds.json --methods lmmse --nets s1=$R/reg_mc16_s1/best.pt,r1=$R/kd_mc16_reg_s1/best.pt,d1=$R/kd_mc16_diff_s1/best.pt,s2=$R/reg_mc16_s2/best.pt,r2=$R/kd_mc16_reg_s2/best.pt,d2=$R/kd_mc16_diff_s2/best.pt --n 1024 --snrs 0,10,20 --speeds 500 --splits test,unseen
+ev p2_rx.json $EV --out $O/p2_rx.json --methods lmmse,lmmse_rx0.25 --nets rx16=$R/rx_mc16/best.pt,rx8=$R/rx_mc8/best.pt --n 1024 --snrs 0,5,10,15,20 --speeds 500 --splits test,unseen
+# anchors: structure, rank, training frames, ablation, teacher and pooling checks, baselines
+ev p2_struct.json $PY p2_anchor_struct.py --out $O/p2_struct.json --nets mc32=$R/regA_std/best.pt,mc16=$R/reg_mc16/best.pt
+ev p2_rank.json $PY p2_rank.py --out $O/p2_rank.json --nets mc32=$R/regA_std/best.pt,mc16=$R/reg_mc16/best.pt
+ev p2_ndraws.json $PY p2_ndraws.py --out $O/p2_ndraws.json
+ev p2_factor.json $PY p2_factor.py $O/p2_factor.json
+ev p2_ablation.json $PY p2_ablation.py
+ev p2_r3.json $PY p2_r3.py $O/p2_r3.json
+ev p2_r4.json $CPU $PY p2_r4_cpu.py $O/p2_r4.json
+ev p2_r5.json $CPU $PY p2_r5_cpu.py $O/p2_r5.json
+[ -f $O/fp16_anchor_check.txt ] || { echo "[eval] fp16_anchor_check.txt"; $PY fp16_check.py > $O/fp16_anchor_check.txt 2>&1; }
+# latency: GPU, and CPU on the machine you run on (the paper used an Apple M5 laptop, so CPU times differ)
+ev p2_latency_gpu.json $PY p2_latency.py --out $O/p2_latency_gpu.json --nets mc32=$R/regA_std/best.pt,mc16=$R/reg_mc16/best.pt,mc8=$R/reg_mc8/best.pt --device cuda --batch 1,64 --reps 50
+ev p2_latency_cpu.json $PY p2_latency.py --out $O/p2_latency_cpu.json --nets mc32=$R/regA_std/best.pt,mc16=$R/reg_mc16/best.pt,mc8=$R/reg_mc8/best.pt --device cpu --threads 1,4,10 --batch 1 --reps 30 --warm 5
+ev p2_e2e_cpu.json $PY p2_e2e.py $O/p2_e2e_cpu.json mc32=$R/regA_std/best.pt,mc16=$R/reg_mc16/best.pt,mc8=$R/reg_mc8/best.pt
+echo P2 EVALUATIONS DONE

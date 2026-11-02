@@ -1,0 +1,16 @@
+regA_std
+diffA_std
+diffS_std
+reg_mc16
+reg_mc8
+kd_mc16_reg
+kd_mc16_diff
+kd_mc8_reg
+rx_mc16
+rx_mc8
+reg_mc16_s1
+reg_mc16_s2
+kd_mc16_reg_s1
+kd_mc16_reg_s2
+kd_mc16_diff_s1
+kd_mc16_diff_s2

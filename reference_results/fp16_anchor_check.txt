@@ -1,0 +1,2 @@
+0.0 complex64 anchor -6.923 fp16 anchor -6.923 diff -69.6 dB mem GB 6.2
+20.0 complex64 anchor -17.421 fp16 anchor -17.421 diff -69.6 dB mem GB 6.6
