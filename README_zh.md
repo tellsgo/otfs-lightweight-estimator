@@ -53,6 +53,7 @@ CUDA_VISIBLE_DEVICES=0 PY=~/miniconda3/envs/otfs/bin/python bash run_all.sh
 | 表I（小网络、蒸馏、三个种子） | p2_students.json，p2_seeds.json |
 | 扩散步数扫描 | p1_steps.json，main_std.json |
 | 表II（锚点结构、低秩、阈值与SOMP基线） | p2_struct.json，p2_rank.json，p2_r3.json |
+| 表II的Kronecker锚点行（GPU，约1分钟） | p2_kron_tab4.json |
 | 表III（训练帧数） | p2_ndraws.json |
 | 表IV（逐接收天线锚点消融） | p2_factor.json，p2_ablation.json，p2_r3.json |
 | 基线参数敏感性、窗口外能量下限 | p2_r4.json，p2_r5.json（CPU） |

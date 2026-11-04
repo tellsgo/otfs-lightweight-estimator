@@ -15,6 +15,7 @@ ev p2_seeds.json $EV --out $O/p2_seeds.json --methods lmmse --nets s1=$R/reg_mc1
 ev p2_rx.json $EV --out $O/p2_rx.json --methods lmmse,lmmse_rx0.25 --nets rx16=$R/rx_mc16/best.pt,rx8=$R/rx_mc8/best.pt --n 1024 --snrs 0,5,10,15,20 --speeds 500 --splits test,unseen
 # anchors: structure, rank, training frames, ablation, teacher and pooling checks, baselines
 ev p2_struct.json $PY p2_anchor_struct.py --out $O/p2_struct.json --nets mc32=$R/regA_std/best.pt,mc16=$R/reg_mc16/best.pt
+ev p2_kron_tab4.json $PY p2_tab4_kron.py --out $O/p2_kron_tab4.json   # Table II, Kronecker anchor row (GPU, ~1 min)
 ev p2_rank.json $PY p2_rank.py --out $O/p2_rank.json --nets mc32=$R/regA_std/best.pt,mc16=$R/reg_mc16/best.pt
 ev p2_ndraws.json $PY p2_ndraws.py --out $O/p2_ndraws.json
 ev p2_factor.json $PY p2_factor.py $O/p2_factor.json

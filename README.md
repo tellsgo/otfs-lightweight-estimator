@@ -55,6 +55,7 @@ Table numbers refer to the submitted version.
 | Table I, small networks, distillation, three seeds | p2_students.json, p2_seeds.json |
 | Diffusion step sweep | p1_steps.json, main_std.json |
 | Table II, anchor structure, low rank, threshold and SOMP baselines | p2_struct.json, p2_rank.json, p2_r3.json |
+| Table II, Kronecker anchor row (GPU, ~1 min) | p2_kron_tab4.json |
 | Table III, number of training frames | p2_ndraws.json |
 | Table IV, per-receive-antenna anchor ablation | p2_factor.json, p2_ablation.json, p2_r3.json |
 | Baseline sensitivity and the out-of-window energy floor (CPU) | p2_r4.json, p2_r5.json |
