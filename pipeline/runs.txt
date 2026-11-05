@@ -14,3 +14,4 @@ kd_mc16_reg_s1
 kd_mc16_reg_s2
 kd_mc16_diff_s1
 kd_mc16_diff_s2
+kron_mc16

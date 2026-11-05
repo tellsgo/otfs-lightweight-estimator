@@ -13,6 +13,8 @@ ev p1_steps.json $EV --out $O/p1_steps.json --methods lmmse --nets crdmA=$R/diff
 ev p2_students.json $EV --out $O/p2_students.json --methods lmmse --nets mc16=$R/reg_mc16/best.pt,kd16r=$R/kd_mc16_reg/best.pt,kd16d=$R/kd_mc16_diff/best.pt,mc8=$R/reg_mc8/best.pt,kd8r=$R/kd_mc8_reg/best.pt --n 1024 --snrs 0,5,10,15,20 --speeds 60,120,250,375,500 --ber --splits test,unseen
 ev p2_seeds.json $EV --out $O/p2_seeds.json --methods lmmse --nets s1=$R/reg_mc16_s1/best.pt,r1=$R/kd_mc16_reg_s1/best.pt,d1=$R/kd_mc16_diff_s1/best.pt,s2=$R/reg_mc16_s2/best.pt,r2=$R/kd_mc16_reg_s2/best.pt,d2=$R/kd_mc16_diff_s2/best.pt --n 1024 --snrs 0,10,20 --speeds 500 --splits test,unseen
 ev p2_rx.json $EV --out $O/p2_rx.json --methods lmmse,lmmse_rx0.25 --nets rx16=$R/rx_mc16/best.pt,rx8=$R/rx_mc8/best.pt --n 1024 --snrs 0,5,10,15,20 --speeds 500 --splits test,unseen
+# Table VI, Kronecker rows, paired with the per-receive-antenna rows on the same frames (GPU, ~5 min, needs kron_mc16)
+ev p2_kron_op.json $PY p2_kron_op.py --out $O/p2_kron_op.json
 # anchors: structure, rank, training frames, ablation, teacher and pooling checks, baselines
 ev p2_struct.json $PY p2_anchor_struct.py --out $O/p2_struct.json --nets mc32=$R/regA_std/best.pt,mc16=$R/reg_mc16/best.pt
 ev p2_kron_tab4.json $PY p2_tab4_kron.py --out $O/p2_kron_tab4.json   # Table II, Kronecker anchor row (GPU, ~1 min)
@@ -27,5 +29,9 @@ ev p2_r5.json $CPU $PY p2_r5_cpu.py $O/p2_r5.json
 # latency: GPU, and CPU on the machine you run on (the paper used an Apple M5 laptop, so CPU times differ)
 ev p2_latency_gpu.json $PY p2_latency.py --out $O/p2_latency_gpu.json --nets mc32=$R/regA_std/best.pt,mc16=$R/reg_mc16/best.pt,mc8=$R/reg_mc8/best.pt --device cuda --batch 1,64 --reps 50
 ev p2_latency_cpu.json $PY p2_latency.py --out $O/p2_latency_cpu.json --nets mc32=$R/regA_std/best.pt,mc16=$R/reg_mc16/best.pt,mc8=$R/reg_mc8/best.pt --device cpu --threads 1,4,10 --batch 1 --reps 30 --warm 5
+# Table VI latency column, all rows in one run (compare with reference_results/p2_kron_e2e_m5_run2.json, Apple M5); p2_e2e_cpu is the earlier run
 ev p2_e2e_cpu.json $PY p2_e2e.py $O/p2_e2e_cpu.json mc32=$R/regA_std/best.pt,mc16=$R/reg_mc16/best.pt,mc8=$R/reg_mc8/best.pt
+ev p2_kron_e2e_cpu.json $PY p2_kron_e2e.py $O/p2_kron_e2e_cpu.json
+# trained against random network weights for the same column, needs kron_mc16
+ev p2_weight_timing_check.json $PY p2_weight_timing_check.py $R/kron_mc16/best.pt $O/p2_weight_timing_check.json
 echo P2 EVALUATIONS DONE

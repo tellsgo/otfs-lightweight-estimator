@@ -1,4 +1,4 @@
-# Where the Cost of an Anchored MIMO-OTFS Channel Estimator Lies: Small Networks, Distillation and a Per-Antenna Anchor
+# Where the Cost of an Anchored MIMO-OTFS Channel Estimator Lies: Small Networks, Distillation and Structured Anchors
 
 Code for the paper of the same title (under review). The preprint link will be added here.
 
@@ -29,7 +29,7 @@ pip install -r requirements.txt
 
 ```
 bash run_all.sh smoke                     # environment check: minutes on a GPU, about half an hour with OTFS_DEV=cpu
-bash run_all.sh weights                   # download the trained networks of the paper (230 MB release asset)
+bash run_all.sh weights                   # download the trained networks of the paper (240 MB release asset)
 bash run_all.sh eval && bash run_all.sh check   # rerun every evaluation and compare with the paper
 bash run_all.sh                           # or the full reproduction: train every network, evaluate, compare
 ```
@@ -59,7 +59,8 @@ Table numbers refer to the submitted version.
 | Table III, number of training frames | p2_ndraws.json |
 | Table IV, per-receive-antenna anchor ablation | p2_factor.json, p2_ablation.json, p2_r3.json |
 | Baseline sensitivity and the out-of-window energy floor (CPU) | p2_r4.json, p2_r5.json |
-| Tables V and VI, cost, latency, operating points | p2_latency_gpu.json, p2_latency_cpu.json, p2_e2e_cpu.json, p2_rx.json |
+| Tables V and VI, cost, latency, operating points | p2_latency_gpu.json, p2_latency_cpu.json, p2_rx.json |
+| Table VI, Kronecker rows and the latency column, all rows timed in one run | p2_kron_op.json, p2_kron_e2e_cpu.json (reference: p2_kron_e2e_m5_run2.json), p2_weight_timing_check.json |
 | Half-precision anchor check | fp16_anchor_check.txt |
 
 `bash run_all.sh check` compares every result file with its reference and lists the largest difference. Retrained networks and a different GPU give small differences, typically a few hundredths to a tenth of a dB; the conclusions of the paper should not change.

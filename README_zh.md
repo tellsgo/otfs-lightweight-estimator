@@ -1,4 +1,4 @@
-# Where the Cost of an Anchored MIMO-OTFS Channel Estimator Lies: Small Networks, Distillation and a Per-Antenna Anchor
+# Where the Cost of an Anchored MIMO-OTFS Channel Estimator Lies: Small Networks, Distillation and Structured Anchors
 
 English: [README.md](README.md)
 
@@ -30,7 +30,7 @@ pip install -r requirements.txt
 
 ```
 bash run_all.sh smoke    # 先做环境检查：GPU上几分钟；没有GPU时加 OTFS_DEV=cpu，约半小时
-bash run_all.sh weights  # 下载论文训练好的网络（230 MB，GitHub release），之后 eval、check 不必训练
+bash run_all.sh weights  # 下载论文训练好的网络（240 MB，GitHub release），之后 eval、check 不必训练
 bash run_all.sh          # 完整复现：训练全部网络，跑全部评估，最后和论文数字对比
 ```
 
@@ -57,7 +57,8 @@ CUDA_VISIBLE_DEVICES=0 PY=~/miniconda3/envs/otfs/bin/python bash run_all.sh
 | 表III（训练帧数） | p2_ndraws.json |
 | 表IV（逐接收天线锚点消融） | p2_factor.json，p2_ablation.json，p2_r3.json |
 | 基线参数敏感性、窗口外能量下限 | p2_r4.json，p2_r5.json（CPU） |
-| 表V、表VI（成本、时延、工作点） | p2_latency_gpu.json，p2_latency_cpu.json，p2_e2e_cpu.json，p2_rx.json |
+| 表V、表VI（成本、时延、工作点） | p2_latency_gpu.json，p2_latency_cpu.json，p2_rx.json |
+| 表VI的Kronecker行与时延列（所有行同一次运行测得） | p2_kron_op.json，p2_kron_e2e_cpu.json（参考：p2_kron_e2e_m5_run2.json），p2_weight_timing_check.json |
 | 半精度锚点检查 | fp16_anchor_check.txt |
 
 `bash run_all.sh check`会逐个文件比较你的结果和参考值，列出最大差值。重新训练的网络和不同的GPU会带来小差异，一般在百分之几到十分之一dB，论文的结论不应改变。

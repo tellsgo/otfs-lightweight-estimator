@@ -112,9 +112,14 @@ class RxAnchorBank:
 
 
 def make_anchor(kind, link, layout_name, **kw):
-    """'lmmse' -> joint AnchorBank; 'rx' / 'rx<keep>' (e.g. rx0.25) -> RxAnchorBank."""
+    """'lmmse' -> joint AnchorBank; 'rx' / 'rx<keep>' (e.g. rx0.25) -> RxAnchorBank;
+    'kron' / 'kron<keep>' / 'kron<keep>h' (factors stored in half precision) -> KronAnchorBank."""
     if kind == 'lmmse':
         return AnchorBank(link, layout_name, **kw)
+    if kind.startswith('kron'):
+        from .kron import KronAnchorBank
+        kw.pop('centre', None)
+        return KronAnchorBank(link, keep=float(kind[4:].rstrip('h') or 1.0), half=kind.endswith('h'), **kw)
     if kind.startswith('rx'):
         kw.pop('centre', None)
         return RxAnchorBank(link, layout_name, keep=float(kind[2:] or 1.0), **kw)
