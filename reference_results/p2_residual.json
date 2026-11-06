@@ -1,0 +1,886 @@
+{
+ "stage1_snr0": {
+  "test": {
+   "nmse_anchor_db": -6.944743809789907,
+   "nmse_c32_db": -10.261154345953855,
+   "n_tr": 3072,
+   "n_te": 1024,
+   "D": 131072,
+   "P": 960,
+   "kurtosis": {
+    "active_bins": 803,
+    "active_bins_used": 803,
+    "raw": {
+     "pooled": 18.151562918461188,
+     "pooled_ci": [
+      14.152375221252441,
+      22.841049194335938
+     ],
+     "per_bin_median": 6.528727021829445,
+     "per_bin_q05_q95": [
+      0.14651744317375914,
+      69.88541546262279
+     ],
+     "frac_bins_above_2se": 0.9190535545349121,
+     "frac_bins_below_m2se": 0.0
+    },
+    "frame_rms": {
+     "pooled": 9.430670717083432,
+     "pooled_ci": [
+      7.218173027038574,
+      12.150559425354004
+     ],
+     "per_bin_median": 3.970395667487713,
+     "per_bin_q05_q95": [
+      0.3002111681727049,
+      39.94569336218814
+     ],
+     "frac_bins_above_2se": 0.9476961493492126,
+     "frac_bins_below_m2se": 0.0
+    },
+    "whitened": {
+     "pooled": 1.0358730851391886,
+     "pooled_ci": [
+      0.8887786269187927,
+      1.203037977218628
+     ],
+     "frame_energy_ratio": 1.191538598776492,
+     "frame_energy_ratio_gauss": 1.001953125
+    }
+   },
+   "whiteness": {
+    "dd_flatness": 0.9731596423426684,
+    "pca_energy_captured_te": 0.9311056509189587,
+    "pca_K": 512,
+    "whitened_var_flatness_te": 0.9718198067143948,
+    "eig_flatness_tr": 0.7831706413817915
+   },
+   "r2": {
+    "linear_full": {
+     "r2": 0.0046743805211824085,
+     "ci": [
+      0.004165124613791704,
+      0.0051839216612279415
+     ],
+     "ridge": 10.0
+    },
+    "linear_pca_widely": {
+     "r2": 0.0009340521346559161,
+     "ci": [
+      0.00030167834484018385,
+      0.0015679248608648777
+     ],
+     "ridge": 10.0
+    },
+    "mlp_pca": {
+     "r2": -0.0005721778072491635,
+     "ci": [
+      -0.0006644147797487676,
+      -0.0004856067826040089
+     ],
+     "gain_over_linear": -0.005246558328431566,
+     "gain_ci": [
+      -0.005785816349089146,
+      -0.00472865579649806
+     ],
+     "epochs": 21,
+     "val_mse_norm": 0.9992713332176208
+    },
+    "isomorphic_net": {
+     "r2": 0.5340289387984964,
+     "ci": [
+      0.5231238007545471,
+      0.5454054474830627
+     ],
+     "gain_over_linear": 0.529354558277314,
+     "gain_ci": [
+      0.5182349681854248,
+      0.5407075881958008
+     ]
+    },
+    "pca_oracle": {
+     "r2": 0.9311056509189587,
+     "note": "upper bound of any predictor of the K PCA coefficients"
+    }
+   },
+   "verdict": {
+    "kurtosis_ci_contains_0": false,
+    "r2_linear": 0.0046743805211824085,
+    "r2_best_nonlinear": 0.5340289387984964,
+    "nonlinear_gain": 0.529354558277314,
+    "unpredictable": false,
+    "label": "structured"
+   }
+  },
+  "unseen": {
+   "nmse_anchor_db": -6.2834927404050145,
+   "nmse_c32_db": -9.2775572052126,
+   "n_tr": 3072,
+   "n_te": 1024,
+   "D": 131072,
+   "P": 960,
+   "kurtosis": {
+    "active_bins": 796,
+    "active_bins_used": 796,
+    "raw": {
+     "pooled": 42.727262574799454,
+     "pooled_ci": [
+      35.12120056152344,
+      50.39918518066406
+     ],
+     "per_bin_median": 12.910396521735365,
+     "per_bin_q05_q95": [
+      0.14254772230370233,
+      176.7827961295617
+     ],
+     "frac_bins_above_2se": 0.9233668446540833,
+     "frac_bins_below_m2se": 0.0006281406967900693
+    },
+    "frame_rms": {
+     "pooled": 24.776371480167366,
+     "pooled_ci": [
+      20.138883590698242,
+      30.030221939086914
+     ],
+     "per_bin_median": 5.533162809606008,
+     "per_bin_q05_q95": [
+      0.4651203858192877,
+      101.01492138317458
+     ],
+     "frac_bins_above_2se": 0.979899525642395,
+     "frac_bins_below_m2se": 0.0
+    },
+    "whitened": {
+     "pooled": 1.303326886691945,
+     "pooled_ci": [
+      1.1488591432571411,
+      1.4712960720062256
+     ],
+     "frame_energy_ratio": 1.205359208213023,
+     "frame_energy_ratio_gauss": 1.001953125
+    }
+   },
+   "whiteness": {
+    "dd_flatness": 0.9843587591101493,
+    "pca_energy_captured_te": 0.820089932770893,
+    "pca_K": 512,
+    "whitened_var_flatness_te": 0.9509530676527655,
+    "eig_flatness_tr": 0.7831706413817915
+   },
+   "r2": {
+    "linear_full": {
+     "r2": 0.004447447142771788,
+     "ci": [
+      0.003964137751609087,
+      0.004935773089528084
+     ],
+     "ridge": 10.0
+    },
+    "linear_pca_widely": {
+     "r2": 0.0014313551193422258,
+     "ci": [
+      0.0008165005128830671,
+      0.002002648077905178
+     ],
+     "ridge": 10.0
+    },
+    "mlp_pca": {
+     "r2": -0.00044228042231342357,
+     "ci": [
+      -0.0005189849762246013,
+      -0.0003635958710219711
+     ],
+     "gain_over_linear": -0.004889727565085178,
+     "gain_ci": [
+      -0.005390460602939129,
+      -0.004409702029079199
+     ],
+     "epochs": 21,
+     "val_mse_norm": 0.9992713332176208
+    },
+    "isomorphic_net": {
+     "r2": 0.4981273236429907,
+     "ci": [
+      0.4829622209072113,
+      0.5132024884223938
+     ],
+     "gain_over_linear": 0.49367987650021894,
+     "gain_ci": [
+      0.4786553382873535,
+      0.5089121460914612
+     ]
+    },
+    "pca_oracle": {
+     "r2": 0.820089932770893,
+     "note": "upper bound of any predictor of the K PCA coefficients"
+    }
+   },
+   "verdict": {
+    "kurtosis_ci_contains_0": false,
+    "r2_linear": 0.004447447142771788,
+    "r2_best_nonlinear": 0.4981273236429907,
+    "nonlinear_gain": 0.49367987650021894,
+    "unpredictable": false,
+    "label": "structured"
+   }
+  }
+ },
+ "stage1_snr10": {
+  "test": {
+   "nmse_anchor_db": -12.998931097784652,
+   "nmse_c32_db": -15.831707066801673,
+   "n_tr": 3072,
+   "n_te": 1024,
+   "D": 131072,
+   "P": 960,
+   "kurtosis": {
+    "active_bins": 1886,
+    "active_bins_used": 1886,
+    "raw": {
+     "pooled": 15.34010129971312,
+     "pooled_ci": [
+      10.706117630004883,
+      20.255186080932617
+     ],
+     "per_bin_median": 6.993211241686705,
+     "per_bin_q05_q95": [
+      0.10648671808454273,
+      60.66316272990768
+     ],
+     "frac_bins_above_2se": 0.9072110056877136,
+     "frac_bins_below_m2se": 0.0007953340536914766
+    },
+    "frame_rms": {
+     "pooled": 3.88271598345454,
+     "pooled_ci": [
+      3.070424795150757,
+      4.806855201721191
+     ],
+     "per_bin_median": 1.7521092867905015,
+     "per_bin_q05_q95": [
+      0.084785454952034,
+      13.446216076261459
+     ],
+     "frac_bins_above_2se": 0.837221622467041,
+     "frac_bins_below_m2se": 0.000265111360931769
+    },
+    "whitened": {
+     "pooled": 0.8698418444865839,
+     "pooled_ci": [
+      0.5422515273094177,
+      1.3084684610366821
+     ],
+     "frame_energy_ratio": 1.1587564135331285,
+     "frame_energy_ratio_gauss": 1.001953125
+    }
+   },
+   "whiteness": {
+    "dd_flatness": 0.8587696005934325,
+    "pca_energy_captured_te": 0.7968319360153967,
+    "pca_K": 512,
+    "whitened_var_flatness_te": 0.956963323671028,
+    "eig_flatness_tr": 0.8369312764132352
+   },
+   "r2": {
+    "linear_full": {
+     "r2": 0.0025110244211508093,
+     "ci": [
+      0.001734494580887258,
+      0.003232510294765234
+     ],
+     "ridge": 10.0
+    },
+    "linear_pca_widely": {
+     "r2": 0.0007093604717030022,
+     "ci": [
+      0.0006014757673256099,
+      0.0008149133063852787
+     ],
+     "ridge": 100.0
+    },
+    "mlp_pca": {
+     "r2": -0.0004152317607524214,
+     "ci": [
+      -0.0005017046350985765,
+      -0.0003318373637739569
+     ],
+     "gain_over_linear": -0.002926256181903259,
+     "gain_ci": [
+      -0.0036357278004288673,
+      -0.002149979816749692
+     ],
+     "epochs": 21,
+     "val_mse_norm": 1.0250674486160278
+    },
+    "isomorphic_net": {
+     "r2": 0.47913832411781,
+     "ci": [
+      0.46552789211273193,
+      0.4935540556907654
+     ],
+     "gain_over_linear": 0.4766272996966591,
+     "gain_ci": [
+      0.46267151832580566,
+      0.49121788144111633
+     ]
+    },
+    "pca_oracle": {
+     "r2": 0.7968319360153967,
+     "note": "upper bound of any predictor of the K PCA coefficients"
+    }
+   },
+   "verdict": {
+    "kurtosis_ci_contains_0": false,
+    "r2_linear": 0.0025110244211508093,
+    "r2_best_nonlinear": 0.47913832411781,
+    "nonlinear_gain": 0.4766272996966592,
+    "unpredictable": false,
+    "label": "structured"
+   }
+  },
+  "unseen": {
+   "nmse_anchor_db": -11.2995571451989,
+   "nmse_c32_db": -13.287063631982976,
+   "n_tr": 3072,
+   "n_te": 1024,
+   "D": 131072,
+   "P": 960,
+   "kurtosis": {
+    "active_bins": 2079,
+    "active_bins_used": 2079,
+    "raw": {
+     "pooled": 32.93594157041201,
+     "pooled_ci": [
+      28.05158805847168,
+      37.936214447021484
+     ],
+     "per_bin_median": 16.956756712147463,
+     "per_bin_q05_q95": [
+      0.2961825837323165,
+      109.29348308490538
+     ],
+     "frac_bins_above_2se": 0.9478114247322083,
+     "frac_bins_below_m2se": 0.0002405002451268956
+    },
+    "frame_rms": {
+     "pooled": 9.20930276550714,
+     "pooled_ci": [
+      7.821478366851807,
+      10.615459442138672
+     ],
+     "per_bin_median": 3.4042031009960088,
+     "per_bin_q05_q95": [
+      0.32373407487284434,
+      34.92414670117419
+     ],
+     "frac_bins_above_2se": 0.9533429741859436,
+     "frac_bins_below_m2se": 0.0
+    },
+    "whitened": {
+     "pooled": 1.0619917776238434,
+     "pooled_ci": [
+      0.8697330355644226,
+      1.2731703519821167
+     ],
+     "frame_energy_ratio": 1.2452030800304552,
+     "frame_energy_ratio_gauss": 1.001953125
+    }
+   },
+   "whiteness": {
+    "dd_flatness": 0.9143144681344096,
+    "pca_energy_captured_te": 0.572034994592343,
+    "pca_K": 512,
+    "whitened_var_flatness_te": 0.9416184848935681,
+    "eig_flatness_tr": 0.8369312764132352
+   },
+   "r2": {
+    "linear_full": {
+     "r2": 0.001951940776236727,
+     "ci": [
+      0.001480592298321426,
+      0.002446106169372797
+     ],
+     "ridge": 10.0
+    },
+    "linear_pca_widely": {
+     "r2": 0.00047386843976426896,
+     "ci": [
+      0.00039382593240588903,
+      0.0005543475272133946
+     ],
+     "ridge": 100.0
+    },
+    "mlp_pca": {
+     "r2": -0.00031788130785037616,
+     "ci": [
+      -0.00038403389044106007,
+      -0.0002523243019822985
+     ],
+     "gain_over_linear": -0.0022698220840871738,
+     "gain_ci": [
+      -0.002751719206571579,
+      -0.0018013513181358576
+     ],
+     "epochs": 21,
+     "val_mse_norm": 1.0250674486160278
+    },
+    "isomorphic_net": {
+     "r2": 0.3672249471359951,
+     "ci": [
+      0.3445393145084381,
+      0.39156660437583923
+     ],
+     "gain_over_linear": 0.36527300635975835,
+     "gain_ci": [
+      0.34280723333358765,
+      0.3896295726299286
+     ]
+    },
+    "pca_oracle": {
+     "r2": 0.572034994592343,
+     "note": "upper bound of any predictor of the K PCA coefficients"
+    }
+   },
+   "verdict": {
+    "kurtosis_ci_contains_0": false,
+    "r2_linear": 0.001951940776236727,
+    "r2_best_nonlinear": 0.3672249471359951,
+    "nonlinear_gain": 0.36527300635975835,
+    "unpredictable": false,
+    "label": "structured"
+   }
+  }
+ },
+ "stage1_snr20": {
+  "test": {
+   "nmse_anchor_db": -17.261542810629948,
+   "nmse_c32_db": -19.518596624368826,
+   "n_tr": 3072,
+   "n_te": 1024,
+   "D": 131072,
+   "P": 960,
+   "kurtosis": {
+    "active_bins": 2655,
+    "active_bins_used": 2655,
+    "raw": {
+     "pooled": 23.83668442571625,
+     "pooled_ci": [
+      11.81950569152832,
+      36.673728942871094
+     ],
+     "per_bin_median": 10.568499593990056,
+     "per_bin_q05_q95": [
+      0.7998859896680756,
+      86.93537243068705
+     ],
+     "frac_bins_above_2se": 0.9920904040336609,
+     "frac_bins_below_m2se": 0.0
+    },
+    "frame_rms": {
+     "pooled": 2.196585353872541,
+     "pooled_ci": [
+      1.8408854007720947,
+      2.557490587234497
+     ],
+     "per_bin_median": 0.9548887754470057,
+     "per_bin_q05_q95": [
+      0.024721792719058003,
+      7.685913742136752
+     ],
+     "frac_bins_above_2se": 0.7325800657272339,
+     "frac_bins_below_m2se": 0.0003766478330362588
+    },
+    "whitened": {
+     "pooled": 4.373115761592077,
+     "pooled_ci": [
+      1.8751906156539917,
+      7.171783447265625
+     ],
+     "frame_energy_ratio": 1.974968957351018,
+     "frame_energy_ratio_gauss": 1.001953125
+    }
+   },
+   "whiteness": {
+    "dd_flatness": 0.5671169616546922,
+    "pca_energy_captured_te": 0.8278874505186055,
+    "pca_K": 512,
+    "whitened_var_flatness_te": 0.9865906511044613,
+    "eig_flatness_tr": 0.5482287968740578
+   },
+   "r2": {
+    "linear_full": {
+     "r2": 0.0016218827405011238,
+     "ci": [
+      0.0003857777628581971,
+      0.002829895354807377
+     ],
+     "ridge": 10.0
+    },
+    "linear_pca_widely": {
+     "r2": 0.0005798887176059475,
+     "ci": [
+      0.0003604867961257696,
+      0.000794912688434124
+     ],
+     "ridge": 100.0
+    },
+    "mlp_pca": {
+     "r2": -0.0003834537003575278,
+     "ci": [
+      -0.0004936783225275576,
+      -0.00026930708554573357
+     ],
+     "gain_over_linear": -0.002005336440858556,
+     "gain_ci": [
+      -0.0032340623438358307,
+      -0.0007701993454247713
+     ],
+     "epochs": 21,
+     "val_mse_norm": 1.0347682237625122
+    },
+    "isomorphic_net": {
+     "r2": 0.4053045514894067,
+     "ci": [
+      0.37560656666755676,
+      0.4339714050292969
+     ],
+     "gain_over_linear": 0.40368266874890557,
+     "gain_ci": [
+      0.3737087547779083,
+      0.43280377984046936
+     ]
+    },
+    "pca_oracle": {
+     "r2": 0.8278874505186055,
+     "note": "upper bound of any predictor of the K PCA coefficients"
+    }
+   },
+   "verdict": {
+    "kurtosis_ci_contains_0": false,
+    "r2_linear": 0.0016218827405011238,
+    "r2_best_nonlinear": 0.4053045514894067,
+    "nonlinear_gain": 0.40368266874890557,
+    "unpredictable": false,
+    "label": "structured"
+   }
+  },
+  "unseen": {
+   "nmse_anchor_db": -13.797961847803752,
+   "nmse_c32_db": -15.301326370343078,
+   "n_tr": 3072,
+   "n_te": 1024,
+   "D": 131072,
+   "P": 960,
+   "kurtosis": {
+    "active_bins": 3709,
+    "active_bins_used": 3709,
+    "raw": {
+     "pooled": 67.65637355753273,
+     "pooled_ci": [
+      55.10372543334961,
+      80.1262435913086
+     ],
+     "per_bin_median": 49.79149873374859,
+     "per_bin_q05_q95": [
+      3.2787465317822977,
+      215.3782693782576
+     ],
+     "frac_bins_above_2se": 1.0,
+     "frac_bins_below_m2se": 0.0
+    },
+    "frame_rms": {
+     "pooled": 7.485799321912555,
+     "pooled_ci": [
+      6.35304069519043,
+      8.944151878356934
+     ],
+     "per_bin_median": 4.0397079587264715,
+     "per_bin_q05_q95": [
+      0.2457699600281579,
+      23.832250806508142
+     ],
+     "frac_bins_above_2se": 0.9214074015617371,
+     "frac_bins_below_m2se": 0.0
+    },
+    "whitened": {
+     "pooled": 13.530726785321596,
+     "pooled_ci": [
+      11.205429077148438,
+      15.508149147033691
+     ],
+     "frame_energy_ratio": 4.811417773614772,
+     "frame_energy_ratio_gauss": 1.001953125
+    }
+   },
+   "whiteness": {
+    "dd_flatness": 0.7004332820004349,
+    "pca_energy_captured_te": 0.617851149971369,
+    "pca_K": 512,
+    "whitened_var_flatness_te": 0.9716610487673244,
+    "eig_flatness_tr": 0.5482287968740578
+   },
+   "r2": {
+    "linear_full": {
+     "r2": 0.0010727749494776617,
+     "ci": [
+      0.000500784139148891,
+      0.001671520876698196
+     ],
+     "ridge": 10.0
+    },
+    "linear_pca_widely": {
+     "r2": 0.0002344115373880129,
+     "ci": [
+      0.00014199016732163727,
+      0.00033667965908534825
+     ],
+     "ridge": 100.0
+    },
+    "mlp_pca": {
+     "r2": -0.00013127470196683255,
+     "ci": [
+      -0.0002084015286527574,
+      -6.104716885602102e-05
+     ],
+     "gain_over_linear": -0.0012040496514444526,
+     "gain_ci": [
+      -0.0017997822724282742,
+      -0.0006354937213473022
+     ],
+     "epochs": 21,
+     "val_mse_norm": 1.0347682237625122
+    },
+    "isomorphic_net": {
+     "r2": 0.2926024543837126,
+     "ci": [
+      0.2670951187610626,
+      0.3208530843257904
+     ],
+     "gain_over_linear": 0.29152967943423486,
+     "gain_ci": [
+      0.2658596634864807,
+      0.31959494948387146
+     ]
+    },
+    "pca_oracle": {
+     "r2": 0.617851149971369,
+     "note": "upper bound of any predictor of the K PCA coefficients"
+    }
+   },
+   "verdict": {
+    "kurtosis_ci_contains_0": false,
+    "r2_linear": 0.0010727749494776617,
+    "r2_best_nonlinear": 0.2926024543837126,
+    "nonlinear_gain": 0.2915296794342349,
+    "unpredictable": false,
+    "label": "structured"
+   }
+  }
+ },
+ "stage2_snr20": {
+  "test": {
+   "nmse_anchor_db": -17.261542810629948,
+   "nmse_c16_db": -19.13060628359465,
+   "nmse_c32_db": -19.518596624368826,
+   "r2_c32_on_c16_residual": 0.08546366350074142,
+   "n_tr": 3072,
+   "n_te": 1024,
+   "D": 131072,
+   "P": 960,
+   "kurtosis": {
+    "active_bins": 2738,
+    "active_bins_used": 2738,
+    "raw": {
+     "pooled": 23.054662018258036,
+     "pooled_ci": [
+      13.540331840515137,
+      33.28799057006836
+     ],
+     "per_bin_median": 6.888050900469755,
+     "per_bin_q05_q95": [
+      0.9625267851909977,
+      100.2932974603008
+     ],
+     "frac_bins_above_2se": 0.996530294418335,
+     "frac_bins_below_m2se": 0.0
+    },
+    "frame_rms": {
+     "pooled": 5.426484277405969,
+     "pooled_ci": [
+      4.615938663482666,
+      6.299007892608643
+     ],
+     "per_bin_median": 2.2884066261546563,
+     "per_bin_q05_q95": [
+      0.37719687884151787,
+      18.951536416254974
+     ],
+     "frac_bins_above_2se": 0.9740686416625977,
+     "frac_bins_below_m2se": 0.0
+    },
+    "whitened": {
+     "pooled": 3.204974529818667,
+     "pooled_ci": [
+      2.4152636528015137,
+      4.081480503082275
+     ],
+     "frame_energy_ratio": 1.9332394693264532,
+     "frame_energy_ratio_gauss": 1.001953125
+    }
+   },
+   "whiteness": {
+    "dd_flatness": 0.6018029041825487,
+    "pca_energy_captured_te": 0.77303811472423,
+    "pca_K": 512,
+    "whitened_var_flatness_te": 0.983271158992143,
+    "eig_flatness_tr": 0.5845128244909948
+   },
+   "r2": {
+    "linear_full": {
+     "r2": 0.01195796637847435,
+     "ci": [
+      0.010910077951848507,
+      0.013118513859808445
+     ],
+     "ridge": 10.0
+    },
+    "linear_pca_widely": {
+     "r2": 0.008104013228744988,
+     "ci": [
+      0.007012893445789814,
+      0.009298852644860744
+     ],
+     "ridge": 10.0
+    },
+    "mlp_pca": {
+     "r2": -0.00012991669272333084,
+     "ci": [
+      -0.00023795584274921566,
+      -1.6645610230625607e-05
+     ],
+     "gain_over_linear": -0.012087883071197653,
+     "gain_ci": [
+      -0.013249063864350319,
+      -0.011005427688360214
+     ],
+     "epochs": 21,
+     "val_mse_norm": 0.9656885266304016
+    },
+    "pca_oracle": {
+     "r2": 0.77303811472423,
+     "note": "upper bound of any predictor of the K PCA coefficients"
+    }
+   },
+   "verdict": {
+    "kurtosis_ci_contains_0": false,
+    "r2_linear": 0.01195796637847435,
+    "r2_best_nonlinear": -0.00012991669272333084,
+    "nonlinear_gain": -0.01208788307119768,
+    "unpredictable": true,
+    "label": "non-Gaussian but unpredictable by the tested predictors"
+   }
+  },
+  "unseen": {
+   "nmse_anchor_db": -13.797961847803752,
+   "nmse_c16_db": -14.625673147251108,
+   "nmse_c32_db": -15.301326370343078,
+   "r2_c32_on_c16_residual": 0.1440770374537803,
+   "n_tr": 3072,
+   "n_te": 1024,
+   "D": 131072,
+   "P": 960,
+   "kurtosis": {
+    "active_bins": 3390,
+    "active_bins_used": 3390,
+    "raw": {
+     "pooled": 81.82437238371315,
+     "pooled_ci": [
+      68.77096557617188,
+      94.16378021240234
+     ],
+     "per_bin_median": 60.508435047493634,
+     "per_bin_q05_q95": [
+      1.459373601218081,
+      235.95766477110112
+     ],
+     "frac_bins_above_2se": 1.0,
+     "frac_bins_below_m2se": 0.0
+    },
+    "frame_rms": {
+     "pooled": 16.10215680654737,
+     "pooled_ci": [
+      14.017197608947754,
+      18.56465721130371
+     ],
+     "per_bin_median": 8.305862088378062,
+     "per_bin_q05_q95": [
+      0.6839978225456006,
+      55.53739789533481
+     ],
+     "frac_bins_above_2se": 0.9995574951171875,
+     "frac_bins_below_m2se": 0.0
+    },
+    "whitened": {
+     "pooled": 17.351108843230897,
+     "pooled_ci": [
+      13.984286308288574,
+      20.184423446655273
+     ],
+     "frame_energy_ratio": 6.398791024180474,
+     "frame_energy_ratio_gauss": 1.001953125
+    }
+   },
+   "whiteness": {
+    "dd_flatness": 0.7523854020208681,
+    "pca_energy_captured_te": 0.5554798125785562,
+    "pca_K": 512,
+    "whitened_var_flatness_te": 0.9568062616978407,
+    "eig_flatness_tr": 0.5845128244909948
+   },
+   "r2": {
+    "linear_full": {
+     "r2": 0.004297111404102827,
+     "ci": [
+      0.003631848841905594,
+      0.0050783175975084305
+     ],
+     "ridge": 10.0
+    },
+    "linear_pca_widely": {
+     "r2": 0.0029149412095572647,
+     "ci": [
+      0.002353264484554529,
+      0.0035698413848876953
+     ],
+     "ridge": 10.0
+    },
+    "mlp_pca": {
+     "r2": -0.00011129154297750965,
+     "ci": [
+      -0.00019038432219531387,
+      -4.137683572480455e-05
+     ],
+     "gain_over_linear": -0.004408402947080309,
+     "gain_ci": [
+      -0.00522670429199934,
+      -0.00373041070997715
+     ],
+     "epochs": 21,
+     "val_mse_norm": 0.9656885266304016
+    },
+    "pca_oracle": {
+     "r2": 0.5554798125785562,
+     "note": "upper bound of any predictor of the K PCA coefficients"
+    }
+   },
+   "verdict": {
+    "kurtosis_ci_contains_0": false,
+    "r2_linear": 0.004297111404102827,
+    "r2_best_nonlinear": -0.00011129154297750965,
+    "nonlinear_gain": -0.0044084029470803365,
+    "unpredictable": true,
+    "label": "non-Gaussian but unpredictable by the tested predictors"
+   }
+  }
+ }
+}

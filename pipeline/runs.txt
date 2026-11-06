@@ -15,3 +15,11 @@ kd_mc16_reg_s2
 kd_mc16_diff_s1
 kd_mc16_diff_s2
 kron_mc16
+reg_mc8_s1
+reg_mc8_s2
+kd_mc8_reg_s1
+kd_mc8_reg_s2
+diffA_std_s1
+diffA_std_s2
+series_c16_c32
+boost_c16_c32

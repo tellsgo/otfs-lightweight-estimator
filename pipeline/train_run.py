@@ -54,6 +54,9 @@ def argv_of(name, c):
         args += ['--steps', str(steps)] + (['--compile'] if c.get('compile') and not SMOKE else [])
     else:                                                 # otfs5.train
         args = ['-m', 'otfs5.train', '--out', out, '--mode', c['train_mode']]
+        if c.get('anchor') in ('series', 'boost'):        # p2_second_stage.py: a second network after a first one
+            s1, s1p = dep(c['stage1']); deps.append(s1)
+            args = ['p2_second_stage.py', '--stage1', s1p] + args[2:]
         if c.get('teacher'):
             t, tp = dep(c['teacher']); deps.append(t); args += ['--teacher', tp, '--teacher_steps', c['teacher_steps']]
         for k in ('kd_alpha', 'layout', 'bs', 'lr', 'warmup', 'ema', 'model_channels', 'channel_mult', 'attention',
