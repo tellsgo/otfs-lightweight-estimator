@@ -1,4 +1,4 @@
-"""Section IV, Fig. 1 and Table II: anchor NMSE against the number n of training frames.  CPU only.
+"""Section IV, Fig. 2 and Table II: anchor NMSE against the number n of training frames.  CPU only.
 
 One nested stream of training frames feeds four estimators, solved at every n in --ns and scored on fixed test and
 unseen frames (single precision, ridge 1e-6 of the mean input power, as in the paper):

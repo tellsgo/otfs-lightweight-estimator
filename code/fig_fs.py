@@ -1,4 +1,4 @@
-"""Fig. 1: anchor NMSE against training frames, measured and predicted.
+"""Fig. 2: anchor NMSE against training frames, measured and predicted.
 Prediction: NMSE(n) = NMSE_inf (1 + d_eff / (n - d)), NMSE_inf fixed from the largest n, d_eff computed on frames.
   python fig_fs.py ../results/v21/p2_fs_snr20.json ../results/v21/anchor_frames.pdf
 """

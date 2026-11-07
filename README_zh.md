@@ -54,7 +54,7 @@ CUDA_VISIBLE_DEVICES=0 PY=~/miniconda3/envs/otfs/bin/python bash run_all.sh
 | 第III-B节，结构在哪里：导频窗外能量、重尾（CPU） | p2_resid_followup.py | p2_resid_followup.json |
 | 第III-B节，C=16网络之后的第二级网络：A为`series_c16_c32`，B为`boost_c16_c32` | p2_second_stage.py（训练），p2_second_stage_eval.py | p2_second_stage.json（A、B对应键`A`、`B`） |
 | 第III-C节，扩散教师与回归网络的比较 | p2_r3.py | p2_r3.json |
-| 第IV节、图1和表II，锚点随训练帧数的变化、有效维数（CPU） | p2_fs_sweep.py，fig_fs.py | p2_fs_snr20.json，p2_fs_snr10.json，p2_fs_snr20_262k.json，anchor_frames.pdf |
+| 第IV节、图2和表II，锚点随训练帧数的变化、有效维数（CPU） | p2_fs_sweep.py，fig_fs.py | p2_fs_snr20.json，p2_fs_snr10.json，p2_fs_snr20_262k.json，anchor_frames.pdf |
 | 表III，小网络与蒸馏，C=16和C=8各三个种子 | otfs5.evaluate | p2_students.json，p2_seeds.json，p2_seeds_c8.json |
 | 表III的扩散行，以及三个扩散种子的步数与间隔矩阵（第V-B节） | otfs5.evaluate | main_std.json，p1_steps.json，p2_steps_seeds.json |
 | 表IV，锚点结构、低秩、阈值与SOMP基线 | p2_anchor_struct.py，p2_rank.py，p2_r3.py | p2_struct.json，p2_rank.json，p2_r3.json |

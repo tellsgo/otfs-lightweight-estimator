@@ -56,7 +56,7 @@ Table numbers refer to the submitted version.
 | Section III-B, where the structure sits: energy outside the pilot windows, heavy tail (CPU) | p2_resid_followup.py | p2_resid_followup.json |
 | Section III-B, second networks after the C=16 network: A = `series_c16_c32`, B = `boost_c16_c32` | p2_second_stage.py (training), p2_second_stage_eval.py | p2_second_stage.json (A and B under the keys `A`, `B`) |
 | Section III-C, diffusion teacher against the regression network | p2_r3.py | p2_r3.json |
-| Section IV, Fig. 1 and Table II, anchors against the number of training frames, effective dimensions (CPU) | p2_fs_sweep.py, fig_fs.py | p2_fs_snr20.json, p2_fs_snr10.json, p2_fs_snr20_262k.json, anchor_frames.pdf |
+| Section IV, Fig. 2 and Table II, anchors against the number of training frames, effective dimensions (CPU) | p2_fs_sweep.py, fig_fs.py | p2_fs_snr20.json, p2_fs_snr10.json, p2_fs_snr20_262k.json, anchor_frames.pdf |
 | Table III, small networks and distillation, three seeds for C=16 and C=8 | otfs5.evaluate | p2_students.json, p2_seeds.json, p2_seeds_c8.json |
 | Table III diffusion rows and the step and spacing matrix over three diffusion seeds (Section V-B) | otfs5.evaluate | main_std.json, p1_steps.json, p2_steps_seeds.json |
 | Table IV, anchor structure, low rank, threshold and SOMP baselines | p2_anchor_struct.py, p2_rank.py, p2_r3.py | p2_struct.json, p2_rank.json, p2_r3.json |

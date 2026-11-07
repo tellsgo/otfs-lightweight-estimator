@@ -44,7 +44,7 @@ ev p2_second_stage.json $PY p2_second_stage_eval.py --out $O/p2_second_stage.jso
 # Table I and Section III-B, residual structure (CPU; needs the joint anchors at 0, 10 and 20 dB built above)
 ev p2_residual.json $CPU $PY p2_residual.py --out $O/p2_residual.json --threads ${OTFS_THREADS:-16}
 ev p2_resid_followup.json $CPU $PY p2_resid_followup.py --out $O/p2_resid_followup.json --threads ${OTFS_THREADS:-16}
-# Section IV, Fig. 1 and Table II, anchors against the number of training frames (CPU, hours; the statistics come from the frames)
+# Section IV, Fig. 2 and Table II, anchors against the number of training frames (CPU, hours; the statistics come from the frames)
 ev p2_fs_snr20.json $CPU $PY p2_fs_sweep.py --snr 20 --ns 1024,2048,4096,8192,16384,32768,65536,131072 --nte 512 --ndeff 4096 --threads ${OTFS_THREADS:-16} --out $O/p2_fs_snr20.json
 ev p2_fs_snr10.json $CPU $PY p2_fs_sweep.py --snr 10 --ns 1024,2048,4096,8192,16384,32768,65536 --nte 512 --ndeff 4096 --threads ${OTFS_THREADS:-16} --out $O/p2_fs_snr10.json
 ev p2_fs_snr20_262k.json $CPU $PY p2_fs_sweep.py --snr 20 --ns 1024,2048,4096,8192,16384,32768,65536,131072,262144 --nte 512 --ndeff 4096 --threads ${OTFS_THREADS:-16} --out $O/p2_fs_snr20_262k.json
