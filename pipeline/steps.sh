@@ -1,10 +1,13 @@
 #!/bin/bash
 # Evaluations behind the paper, in order.  A result that already exists is skipped (delete it to recompute).
 # Run through run_all.sh (it sets ROOT and PY).  CPU-only steps use OTFS_THREADS threads (default 16).
-set -e
-cd "$ROOT/code"; R="$ROOT/runs_v21"; O="$ROOT/results/v21"
+# A failed step is reported and the next steps still run; the summary at the end lists the failures (exit 1 if any).
+cd "$ROOT/code" || exit 1; R="$ROOT/runs_v21"; O="$ROOT/results/v21"
 ev() { local out="$O/$1"; shift; if [ -f "$out" ]; then echo "[skip] $(basename "$out")"; return; fi
-       echo "[eval] $(basename "$out")"; "$@" > "$out.log" 2>&1 || { echo "failed, see $out.log"; exit 1; }; }
+       echo "[eval] $(basename "$out")"; "$@" > "$out.log" 2>&1 && { DONE_N=$((DONE_N+1)); return; }
+       echo "[FAILED] $(basename "$out"), see $out.log"; FAILED+=("$(basename "$out")"); }
+DONE_N=0; FAILED=()
+summary() { echo "== $DONE_N steps computed now, ${#FAILED[@]} failed${FAILED:+: ${FAILED[*]}}"; [ ${#FAILED[@]} -eq 0 ]; }
 CPU="env CUDA_VISIBLE_DEVICES= OTFS_DEV=cpu OTFS_THREADS=${OTFS_THREADS:-16}"
 EV="$PY -m otfs5.evaluate"
 ev main_std.json $EV --out $O/main_std.json --methods ls,thr,gsomp,lmmse --nets crdmS=$R/diffS_std/best.pt,crdmA=$R/diffA_std/best.pt,regA=$R/regA_std/best.pt --steps 1t,5 --n 1024 --snrs 0,5,10,15,20 --speeds 60,120,250,375,500,650,800 --ber --splits test,unseen
@@ -49,4 +52,4 @@ ev p2_fs_snr20.json $CPU $PY p2_fs_sweep.py --snr 20 --ns 1024,2048,4096,8192,16
 ev p2_fs_snr10.json $CPU $PY p2_fs_sweep.py --snr 10 --ns 1024,2048,4096,8192,16384,32768,65536 --nte 512 --ndeff 4096 --threads ${OTFS_THREADS:-16} --out $O/p2_fs_snr10.json
 ev p2_fs_snr20_262k.json $CPU $PY p2_fs_sweep.py --snr 20 --ns 1024,2048,4096,8192,16384,32768,65536,131072,262144 --nte 512 --ndeff 4096 --threads ${OTFS_THREADS:-16} --out $O/p2_fs_snr20_262k.json
 [ -f $O/anchor_frames.pdf ] || { echo "[fig] anchor_frames.pdf"; $PY fig_fs.py $O/p2_fs_snr20.json $O/anchor_frames.pdf; }
-echo P2 EVALUATIONS DONE
+echo P2 EVALUATIONS FINISHED; summary
