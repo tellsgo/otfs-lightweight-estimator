@@ -8,6 +8,8 @@ import sys
 
 import matplotlib
 matplotlib.use('Agg')
+matplotlib.rcParams['pdf.fonttype'] = 42
+matplotlib.rcParams['ps.fonttype'] = 42
 import matplotlib.pyplot as plt
 
 r = json.load(open(sys.argv[1]))

@@ -1,4 +1,4 @@
-# Where the Cost of an Anchored MIMO-OTFS Channel Estimator Lies: Residual Structure, Finite-Sample Anchors and Small Networks
+# Cost Analysis of Anchored MIMO-OTFS Channel Estimators: Residual Structure, Finite-Sample Anchors and Small Networks
 
 English: [README.md](README.md)
 
@@ -18,7 +18,7 @@ English: [README.md](README.md)
 
 ## 环境
 
-需要Linux和NVIDIA GPU。论文大部分结果在RTX PRO 6000 96 GB上得到，第III-B节第二级网络的评估在RTX 3080上运行（见其参考文件的`gpu`字段），标注CPU的步骤在CPU上运行。
+需要Linux和NVIDIA GPU。论文大部分结果在RTX PRO 6000 96 GB上得到，第IV-B节第二级网络的评估在RTX 3080上运行（见其参考文件的`gpu`字段），标注CPU的步骤在CPU上运行。
 
 ```
 conda create -n otfs python=3.10 -y && conda activate otfs
@@ -44,27 +44,28 @@ CUDA_VISIBLE_DEVICES=0 PY=~/miniconda3/envs/otfs/bin/python bash run_all.sh
 
 ## 需要的算力
 
-本文共训练24个网络，按每步约0.5秒估计，单卡训练约150 GPU小时，另加锚点构建和评估若干小时；用`run_all.sh weights`可免去训练，只需评估，但锚点构建和全部评估仍要若干GPU小时、占数十GB硬盘。LMMSE锚点按信噪比网格缓存在`lmmse_v21/`，可能占用数十GB硬盘，构建联合锚点时显存建议不少于48 GB。训练`boost_c16_c32`时要同时放下联合锚点和一个C=32网络，约10 GB显存。第III、IV节的CPU步骤（残差结构、训练帧数扫描）用16线程要跑数小时，内存最多约30 GB。
+本文共训练24个网络，按每步约0.5秒估计，单卡训练约150 GPU小时，另加锚点构建和评估若干小时；用`run_all.sh weights`可免去训练，只需评估，但锚点构建和全部评估仍要若干GPU小时、占数十GB硬盘。LMMSE锚点按信噪比网格缓存在`lmmse_v21/`，可能占用数十GB硬盘，构建联合锚点时显存建议不少于48 GB。训练`boost_c16_c32`时要同时放下联合锚点和一个C=32网络，约10 GB显存。第IV、V节的CPU步骤（残差结构、训练帧数扫描）用16线程要跑数小时，内存最多约30 GB。
 
 ## 结果与论文的对应
 
 | 论文内容 | 脚本（`code/`） | 结果文件（`results/v21/`，参考值在`reference_results/`） |
 |---|---|---|
-| 表I，锚点之后和网络之后的残差结构（CPU） | p2_residual.py，residual_test.py（用summ_residual.py打印） | p2_residual.json |
-| 第III-B节，结构在哪里：导频窗外能量、重尾（CPU） | p2_resid_followup.py | p2_resid_followup.json |
-| 第III-B节，C=16网络之后的第二级网络：A为`series_c16_c32`，B为`boost_c16_c32` | p2_second_stage.py（训练），p2_second_stage_eval.py | p2_second_stage.json（A、B对应键`A`、`B`） |
-| 第III-C节，扩散教师与回归网络的比较 | p2_r3.py | p2_r3.json |
-| 第IV节、图2和表II，锚点随训练帧数的变化、有效维数（CPU） | p2_fs_sweep.py，fig_fs.py | p2_fs_snr20.json，p2_fs_snr10.json，p2_fs_snr20_262k.json，anchor_frames.pdf |
-| 表III，小网络与蒸馏，C=16和C=8各三个种子 | otfs5.evaluate | p2_students.json，p2_seeds.json，p2_seeds_c8.json |
-| 表III的扩散行，以及三个扩散种子的步数与间隔矩阵（第V-B节） | otfs5.evaluate | main_std.json，p1_steps.json，p2_steps_seeds.json |
-| 表IV，锚点结构、低秩、阈值与SOMP基线 | p2_anchor_struct.py，p2_rank.py，p2_r3.py | p2_struct.json，p2_rank.json，p2_r3.json |
-| 表IV的Kronecker锚点行（GPU，约1分钟） | p2_tab4_kron.py | p2_kron_tab4.json |
-| 表V，训练帧数 | p2_ndraws.py | p2_ndraws.json |
-| 表VI，逐接收天线锚点消融 | p2_factor.py，p2_ablation.py，p2_r3.py | p2_factor.json，p2_ablation.json，p2_r3.json |
+| 表I，仿真参数（只汇集正文已有数值） | — | — |
+| 表II，锚点之后和网络之后的残差结构（CPU） | p2_residual.py，residual_test.py（用summ_residual.py打印） | p2_residual.json |
+| 第IV-B节，结构在哪里：导频窗外能量、重尾（CPU） | p2_resid_followup.py | p2_resid_followup.json |
+| 第IV-B节，C=16网络之后的第二级网络：A为`series_c16_c32`，B为`boost_c16_c32` | p2_second_stage.py（训练），p2_second_stage_eval.py | p2_second_stage.json（A、B对应键`A`、`B`） |
+| 第IV-C节，扩散教师与回归网络的比较 | p2_r3.py | p2_r3.json |
+| 第V节、图2和表III，锚点随训练帧数的变化、有效维数（CPU） | p2_fs_sweep.py，fig_fs.py | p2_fs_snr20.json，p2_fs_snr10.json，p2_fs_snr20_262k.json，anchor_frames.pdf |
+| 表IV，小网络与蒸馏，C=16和C=8各三个种子 | otfs5.evaluate | p2_students.json，p2_seeds.json，p2_seeds_c8.json |
+| 表IV的扩散行，以及三个扩散种子的步数与间隔矩阵（第VI-A节） | otfs5.evaluate | main_std.json，p1_steps.json，p2_steps_seeds.json |
+| 表V，锚点结构、低秩、阈值与SOMP基线 | p2_anchor_struct.py，p2_rank.py，p2_r3.py | p2_struct.json，p2_rank.json，p2_r3.json |
+| 表V的Kronecker锚点行（GPU，约1分钟） | p2_tab4_kron.py | p2_kron_tab4.json |
+| 表VI，训练帧数 | p2_ndraws.py | p2_ndraws.json |
+| 表VII，逐接收天线锚点消融 | p2_factor.py，p2_ablation.py，p2_r3.py | p2_factor.json，p2_ablation.json，p2_r3.json |
 | 基线参数敏感性、窗口外能量下限（CPU） | p2_r4_cpu.py，p2_r5_cpu.py | p2_r4.json，p2_r5.json |
-| 表VII、表VIII，成本、时延、工作点 | p2_latency.py，p2_e2e.py，otfs5.evaluate | p2_latency_gpu.json，p2_latency_cpu.json，p2_rx.json |
-| 表VIII的Kronecker行与时延列（所有行同一次运行测得） | p2_kron_op.py，p2_kron_e2e.py，p2_weight_timing_check.py | p2_kron_op.json，p2_kron_e2e_cpu.json（参考：p2_kron_e2e_m5_run2.json），p2_weight_timing_check.json |
-| 表IX，掩蔽Kronecker锚点上的C=16网络，对比共享逐接收天线锚点和完整设计 | p2_kron_net.py | p2_kron_net.json |
+| 表VIII、表IX，成本、时延、工作点 | p2_latency.py，p2_e2e.py，otfs5.evaluate | p2_latency_gpu.json，p2_latency_cpu.json，p2_rx.json |
+| 表IX的Kronecker行与时延列（所有行同一次运行测得） | p2_kron_op.py，p2_kron_e2e.py，p2_weight_timing_check.py | p2_kron_op.json，p2_kron_e2e_cpu.json（参考：p2_kron_e2e_m5_run2.json），p2_weight_timing_check.json |
+| 表X，掩蔽Kronecker锚点上的C=16网络，对比共享逐接收天线锚点和完整设计 | p2_kron_net.py | p2_kron_net.json |
 | 半精度锚点检查 | fp16_check.py | fp16_anchor_check.txt |
 
 `bash run_all.sh check`会逐个文件比较你的结果和参考值，列出最大差值。重新训练的网络和不同的GPU会带来小差异，一般在百分之几到十分之一dB，论文的结论不应改变。

@@ -1,4 +1,4 @@
-# Where the Cost of an Anchored MIMO-OTFS Channel Estimator Lies: Residual Structure, Finite-Sample Anchors and Small Networks
+# Cost Analysis of Anchored MIMO-OTFS Channel Estimators: Residual Structure, Finite-Sample Anchors and Small Networks
 
 Code for the paper of the same title (under review). The preprint link will be added here.
 
@@ -17,7 +17,7 @@ An anchored MIMO-OTFS channel estimator is a linear LMMSE anchor followed by a r
 
 ## Environment
 
-Linux with an NVIDIA GPU. Most results of the paper were obtained on an RTX PRO 6000 with 96 GB. The evaluation of the second networks of Section III-B ran on an RTX 3080 (the `gpu` field of its reference file), and the steps marked CPU ran on the CPU.
+Linux with an NVIDIA GPU. Most results of the paper were obtained on an RTX PRO 6000 with 96 GB. The evaluation of the second networks of Section IV-B ran on an RTX 3080 (the `gpu` field of its reference file), and the steps marked CPU ran on the CPU.
 
 ```
 conda create -n otfs python=3.10 -y && conda activate otfs
@@ -52,21 +52,22 @@ Table numbers refer to the submitted version.
 
 | In the paper | Script (`code/`) | Result file (`results/v21/`, reference in `reference_results/`) |
 |---|---|---|
-| Table I, residual structure after the anchor and after the network (CPU) | p2_residual.py, residual_test.py (print with summ_residual.py) | p2_residual.json |
-| Section III-B, where the structure sits: energy outside the pilot windows, heavy tail (CPU) | p2_resid_followup.py | p2_resid_followup.json |
-| Section III-B, second networks after the C=16 network: A = `series_c16_c32`, B = `boost_c16_c32` | p2_second_stage.py (training), p2_second_stage_eval.py | p2_second_stage.json (A and B under the keys `A`, `B`) |
-| Section III-C, diffusion teacher against the regression network | p2_r3.py | p2_r3.json |
-| Section IV, Fig. 2 and Table II, anchors against the number of training frames, effective dimensions (CPU) | p2_fs_sweep.py, fig_fs.py | p2_fs_snr20.json, p2_fs_snr10.json, p2_fs_snr20_262k.json, anchor_frames.pdf |
-| Table III, small networks and distillation, three seeds for C=16 and C=8 | otfs5.evaluate | p2_students.json, p2_seeds.json, p2_seeds_c8.json |
-| Table III diffusion rows and the step and spacing matrix over three diffusion seeds (Section V-B) | otfs5.evaluate | main_std.json, p1_steps.json, p2_steps_seeds.json |
-| Table IV, anchor structure, low rank, threshold and SOMP baselines | p2_anchor_struct.py, p2_rank.py, p2_r3.py | p2_struct.json, p2_rank.json, p2_r3.json |
-| Table IV, Kronecker anchor row (GPU, ~1 min) | p2_tab4_kron.py | p2_kron_tab4.json |
-| Table V, number of training frames | p2_ndraws.py | p2_ndraws.json |
-| Table VI, per-receive-antenna anchor ablation | p2_factor.py, p2_ablation.py, p2_r3.py | p2_factor.json, p2_ablation.json, p2_r3.json |
+| Table I, simulation parameters (collects values stated in the text) | — | — |
+| Table II, residual structure after the anchor and after the network (CPU) | p2_residual.py, residual_test.py (print with summ_residual.py) | p2_residual.json |
+| Section IV-B, where the structure sits: energy outside the pilot windows, heavy tail (CPU) | p2_resid_followup.py | p2_resid_followup.json |
+| Section IV-B, second networks after the C=16 network: A = `series_c16_c32`, B = `boost_c16_c32` | p2_second_stage.py (training), p2_second_stage_eval.py | p2_second_stage.json (A and B under the keys `A`, `B`) |
+| Section IV-C, diffusion teacher against the regression network | p2_r3.py | p2_r3.json |
+| Section V, Fig. 2 and Table III, anchors against the number of training frames, effective dimensions (CPU) | p2_fs_sweep.py, fig_fs.py | p2_fs_snr20.json, p2_fs_snr10.json, p2_fs_snr20_262k.json, anchor_frames.pdf |
+| Table IV, small networks and distillation, three seeds for C=16 and C=8 | otfs5.evaluate | p2_students.json, p2_seeds.json, p2_seeds_c8.json |
+| Table IV diffusion rows and the step and spacing matrix over three diffusion seeds (Section VI-A) | otfs5.evaluate | main_std.json, p1_steps.json, p2_steps_seeds.json |
+| Table V, anchor structure, low rank, threshold and SOMP baselines | p2_anchor_struct.py, p2_rank.py, p2_r3.py | p2_struct.json, p2_rank.json, p2_r3.json |
+| Table V, Kronecker anchor row (GPU, ~1 min) | p2_tab4_kron.py | p2_kron_tab4.json |
+| Table VI, number of training frames | p2_ndraws.py | p2_ndraws.json |
+| Table VII, per-receive-antenna anchor ablation | p2_factor.py, p2_ablation.py, p2_r3.py | p2_factor.json, p2_ablation.json, p2_r3.json |
 | Baseline sensitivity and the out-of-window energy floor (CPU) | p2_r4_cpu.py, p2_r5_cpu.py | p2_r4.json, p2_r5.json |
-| Tables VII and VIII, cost, latency, operating points | p2_latency.py, p2_e2e.py, otfs5.evaluate | p2_latency_gpu.json, p2_latency_cpu.json, p2_rx.json |
-| Table VIII, Kronecker rows and the latency column, all rows timed in one run | p2_kron_op.py, p2_kron_e2e.py, p2_weight_timing_check.py | p2_kron_op.json, p2_kron_e2e_cpu.json (reference: p2_kron_e2e_m5_run2.json), p2_weight_timing_check.json |
-| Table IX, C=16 network on the masked Kronecker anchor against the shared per-receive-antenna anchor and the full design | p2_kron_net.py | p2_kron_net.json |
+| Tables VIII and IX, cost, latency, operating points | p2_latency.py, p2_e2e.py, otfs5.evaluate | p2_latency_gpu.json, p2_latency_cpu.json, p2_rx.json |
+| Table IX, Kronecker rows and the latency column, all rows timed in one run | p2_kron_op.py, p2_kron_e2e.py, p2_weight_timing_check.py | p2_kron_op.json, p2_kron_e2e_cpu.json (reference: p2_kron_e2e_m5_run2.json), p2_weight_timing_check.json |
+| Table X, C=16 network on the masked Kronecker anchor against the shared per-receive-antenna anchor and the full design | p2_kron_net.py | p2_kron_net.json |
 | Half-precision anchor check | fp16_check.py | fp16_anchor_check.txt |
 
 `bash run_all.sh check` compares every result file with its reference and lists the largest difference. Retrained networks and a different GPU give small differences, typically a few hundredths to a tenth of a dB; the conclusions of the paper should not change.
