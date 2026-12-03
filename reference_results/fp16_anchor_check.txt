@@ -1,2 +1,3 @@
-0.0 complex64 anchor -8.559 fp16 anchor -8.559 diff -69.5 dB mem GB 6.2
-20.0 complex64 anchor -19.884 fp16 anchor -19.884 diff -69.7 dB mem GB 6.6
+0.0 complex64 anchor -8.5593 fp16 anchor -8.5593 diff -69.548 dB
+20.0 complex64 anchor -19.8842 fp16 anchor -19.8841 diff -69.695 dB
+pooled over 0 and 20 dB, 512 frames: -69.621 dB
