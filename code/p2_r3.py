@@ -81,7 +81,7 @@ with torch.no_grad():
             R1[1] = R1[1] + torch.einsum('br,bri,brj->ij', sel, hr, yr.conj()).to(torch.complex128)
             n += B
         Rs = [x / (4 * n) for x in Rs]; R1 = [x / n for x in R1]; Rsep = [x / n for x in Rsep]
-        maps = {'rxblk_shared': solve(Rs[0], Rs[1], 1e-6), 'rxblk_shared_1ant': solve(R1[0], R1[1], 1e-6), 'rxblk_sep': solve(Rsep[0], Rsep[1], 1e-4)}
+        maps = {'rxblk_shared': solve(Rs[0], Rs[1], 1e-6), 'rxblk_shared_1ant': solve(R1[0], R1[1], 1e-6), 'rxblk_sep': solve(Rsep[0], Rsep[1], 1e-6)}
         o = res.setdefault(f'pool_snr{snr:g}', {})
         for sp, scen in scens.items():
             e = {k: [] for k in list(maps) + ['thr', 'gsomp']}
