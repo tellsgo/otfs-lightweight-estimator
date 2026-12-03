@@ -20,7 +20,7 @@ lin = lambda x: 10 ** (x / 10)
 plt.rcParams.update({'font.size': 8, 'font.family': 'serif', 'mathtext.fontset': 'cm'})
 fig, ax = plt.subplots(figsize=(3.5, 2.5))
 sty = {'joint': ('Joint', 'C0', 'o', 960, r['deff']['joint']),
-       'rx': ('Shared per-Rx', 'C1', 's', 240, r['deff']['rx']),
+       'rx': ('Shared', 'C1', 's', 240, r['deff']['rx']),
        'kron_z': ('Kronecker', 'C2', '^', None, None)}
 for k, (lab, c, m, d, de) in sty.items():
     y = [r['n'][str(n)]['test'][k] for n in ns]
@@ -35,8 +35,10 @@ ax.set_ylabel('NMSE (dB), 20 dB, test cities')
 lo = min(r['n'][str(n)]['test'][k] for n in ns for k in sty)
 ax.set_ylim(lo - 0.3, lo + 3.0)        # a 3.3 dB window above the best anchor; the joint anchor at n <= 2048 is off the scale
 ax.grid(True, which='both', lw=0.3, alpha=0.5)
-ax.plot([], [], 'k-', lw=0.9, label=r'Predicted, $d_{\mathrm{eff}}$')
-ax.plot([], [], 'k:', lw=0.9, label=r'Predicted, $d$')
-ax.legend(loc='upper right', fontsize=6.5, frameon=False)
+leg = ax.legend(loc='upper right', fontsize=6.5, frameon=False)
+ax.add_artist(leg)
+h1, = ax.plot([], [], 'k-', lw=0.9); h2, = ax.plot([], [], 'k:', lw=0.9)
+ax.legend([h1, h2], [r'Heteroskedastic, $d_{\mathrm{eff}}$', r'Gaussian, $d_{\mathrm{eff}}=d$'],
+          loc='center right', bbox_to_anchor=(1.0, 0.5), title='Prediction', title_fontsize=6.5, fontsize=6.5, frameon=False)
 fig.tight_layout(pad=0.3)
 fig.savefig(sys.argv[2])
