@@ -29,7 +29,8 @@ for k, (lab, c, m, d, de) in sty.items():
         inf = lin(y[-1]) / (1 + de / (nmax - d))
         grid = [n for n in [2 ** (i / 8) for i in range(int(8 * math.log2(1.5 * d)), int(8 * math.log2(nmax)) + 1)] if n > 1.4 * d]
         ax.semilogx(grid, [db(inf * (1 + de / (n - d))) for n in grid], '-', color=c, lw=0.9)
-        ax.semilogx(grid, [db(inf * (1 + d / (n - d))) for n in grid], ':', color=c, lw=0.9)
+        inf_g = lin(y[-1]) / (1 + d / (nmax - d))    # the Gaussian prediction is fixed to the same simulated value on its own
+        ax.semilogx(grid, [db(inf_g * (1 + d / (n - d))) for n in grid], ':', color=c, lw=0.9)
 ax.set_xlabel('Training frames $n$')
 ax.set_ylabel('NMSE (dB), 20 dB, test cities')
 lo = min(r['n'][str(n)]['test'][k] for n in ns for k in sty)

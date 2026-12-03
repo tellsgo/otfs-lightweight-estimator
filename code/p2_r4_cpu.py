@@ -1,4 +1,5 @@
-"""P2 round 4 (CPU): sensitivity of the two training-free baselines on the 512 frames of Table II.  Threshold estimator
+"""P2 round 4 (CPU): sensitivity of the two training-free baselines on 512 frames drawn on the CPU with the seed rule of Table II
+(a separate set: the frames of Table II are drawn on the GPU, so the same seeds give different frames).  Threshold estimator
 with c = 2, 3, 4 noise standard deviations; guard-region SOMP with at most 4, 8 or 12 paths (stopping factor 1.2) and with
 stopping factor 1.0 or 1.5 (8 paths).
   python p2_r4_cpu.py OUT.json"""

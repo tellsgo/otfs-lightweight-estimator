@@ -38,7 +38,9 @@ ev p2_r5.json $CPU $PY p2_r5_cpu.py $O/p2_r5.json
 # latency: GPU, and CPU on the machine you run on (the paper used an Apple M5 laptop, so CPU times differ)
 ev p2_latency_gpu.json $PY p2_latency.py --out $O/p2_latency_gpu.json --nets mc32=$R/regA_std/best.pt,mc16=$R/reg_mc16/best.pt,mc8=$R/reg_mc8/best.pt --device cuda --batch 1,64 --reps 50
 ev p2_latency_cpu.json $PY p2_latency.py --out $O/p2_latency_cpu.json --nets mc32=$R/regA_std/best.pt,mc16=$R/reg_mc16/best.pt,mc8=$R/reg_mc8/best.pt --device cpu --threads 1,4,10 --batch 1 --reps 30 --warm 5
-# Table VIII latency column, all rows in one run (compare with reference_results/p2_kron_e2e_m5_run2.json, Apple M5); p2_e2e_cpu is the earlier run.
+# Table VIII latency column, all rows in one run (compare with reference_results/p2_kron_e2e_m5_run2.json, Apple M5); p2_e2e_cpu is the earlier run
+# (reference_results/p2_e2e_cpu_m5.json, the first version of 11-03, superseded because Table VIII needs the Kronecker rows
+# timed in the same session; most of its rows are slower than run2).
 # The paper uses run2. run1 (reference_results/p2_kron_e2e_m5_run1.json) was taken right after heavy load on the laptop
 # (15-minute load average 29, against 2.5 before run2), is slower in every row, and was discarded for that reason.
 ev p2_e2e_cpu.json $PY p2_e2e.py $O/p2_e2e_cpu.json mc32=$R/regA_std/best.pt,mc16=$R/reg_mc16/best.pt,mc8=$R/reg_mc8/best.pt
