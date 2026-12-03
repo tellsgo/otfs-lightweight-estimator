@@ -64,4 +64,7 @@ ev p2_fs_snr20_262k.json $CPU $PY p2_fs_sweep.py --snr 20 --ns 1024,2048,4096,81
 # Limitations: training criterion over every run, and the survival check of every regression network against its own input (CPU)
 ev judge_runs.json $PY ../pipeline/judge_runs.py --runs $R --out $O/judge_runs.json
 ev p2_survival.json env OUT=$O/p2_survival.json $CPU $PY p2_survival.py
+# Section IV, split of the effective dimension (block structure and sharing) with bootstrap intervals, and the rank-one statistic of Section II-C (CPU)
+ev p2_deff_split_snr20.json $CPU $PY p2_deff_split.py --snr 20 --n 131072 --ndeff 4096 --threads ${OTFS_THREADS:-16} --out $O/p2_deff_split_snr20.json
+ev p2_svd_frac.json $CPU $PY p2_svd_frac.py --out $O/p2_svd_frac.json
 echo P2 EVALUATIONS FINISHED; summary
