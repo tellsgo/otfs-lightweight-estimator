@@ -2,7 +2,7 @@
 Estimators: joint anchor, C=32 alone (regA_std), C=16 alone (reg_mc16), A = C=32 on the C=16 output (series_c16_c32),
 B = C=16 output + C=32 correction seen from the joint anchor (boost_c16_c32).  1,024 frames per point, 64 per batch,
 paired 95% frame bootstrap (2,000 resamples).  r2_on_c16 is the share of the C=16 residual energy removed.
-  python p2_second_stage_eval.py --out ../results/v21/p2_second_stage.json
+  python p2_second_stage_eval.py --out ../results/v22/p2_second_stage.json
 """
 import argparse
 import json
@@ -36,8 +36,8 @@ def boot(a, b, B=2000):
 @torch.no_grad()
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--a', default='runs_v21/series_c16_c32/best.pt'); p.add_argument('--b', default='runs_v21/boost_c16_c32/best.pt')
-    p.add_argument('--c32', default='runs_v21/regA_std/best.pt'); p.add_argument('--c16', default='runs_v21/reg_mc16/best.pt')
+    p.add_argument('--a', default='runs_v22/series_c16_c32/best.pt'); p.add_argument('--b', default='runs_v22/boost_c16_c32/best.pt')
+    p.add_argument('--c32', default='runs_v22/regA_std/best.pt'); p.add_argument('--c16', default='runs_v22/reg_mc16/best.pt')
     p.add_argument('--root', default=ROOT)
     p.add_argument('--out', required=True); p.add_argument('--snrs', default='0,10,20'); p.add_argument('--n', type=int, default=1024)
     a = p.parse_args()

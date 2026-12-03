@@ -35,7 +35,7 @@ def main():
     res = {}
     for n in [int(x) for x in a.ns.split(',')]:
         J = LMMSE(tr, a.snr, n_draws=n)
-        X = RxAnchorBank(link, 'std', snrs=(a.snr,), n_draws=n, root='__OTFS_ROOT__/lmmse_v21/p2_ndraws')
+        X = RxAnchorBank(link, 'std', snrs=(a.snr,), n_draws=n, root='__OTFS_ROOT__/lmmse_v22/p2_ndraws')
         for sp, scen in scens.items():
             ej, ex = [], []
             for b in range(a.n // 64):

@@ -1,9 +1,9 @@
 """Table I and Section III-B: structure of the residual after the joint LMMSE anchor (stage 1) and after the C=32
 regression network (stage 2), with residual_test.py.  CPU only (frames drawn with CPU generators).
 
-  python p2_residual.py --out ../results/v21/p2_residual.json
-Inputs under --root (default: this package): paths/, lmmse_v21/std_v30-500_n16384_ue1_bs1.047_snr<+X.X>.pt (the joint
-anchors, built by otfs5.evaluate) and runs_v21/{regA_std,reg_mc16}/best.pt.
+  python p2_residual.py --out ../results/v22/p2_residual.json
+Inputs under --root (default: this package): paths/, lmmse_v22/std_v30-500_n16384_ue1_bs1.047_snr<+X.X>.pt (the joint
+anchors, built by otfs5.evaluate) and runs_v22/{regA_std,reg_mc16}/best.pt.
 """
 import argparse
 import json
@@ -53,7 +53,7 @@ def collect(scen, tag, snr, n, link, W, nets, keep):
 
 
 def load_anchor(root, snr):
-    f = os.path.join(root, f'lmmse_v21/std_v30-500_n16384_ue1_bs1.047_snr{snr:+.1f}.pt')
+    f = os.path.join(root, f'lmmse_v22/std_v30-500_n16384_ue1_bs1.047_snr{snr:+.1f}.pt')
     if not os.path.exists(f):
         raise SystemExit(f'{f} is missing: build the joint anchors first (bash run_all.sh eval builds them in its first step)')
     return torch.load(f, map_location='cpu', weights_only=True).to(torch.complex64)
@@ -79,8 +79,8 @@ def main():
     scen = {'train': Scenario(PathBank(P, TRAIN_CITIES, 'train', device='cpu'), link),
             'test': Scenario(PathBank(P, TRAIN_CITIES, 'test', device='cpu'), link),
             'unseen': Scenario(PathBank(P, UNSEEN_CITIES, 'all', device='cpu'), link)}
-    n32, s32, _ = load_net(os.path.join(a.root, 'runs_v21/regA_std/best.pt'), 'cpu')
-    n16, s16, _ = load_net(os.path.join(a.root, 'runs_v21/reg_mc16/best.pt'), 'cpu')
+    n32, s32, _ = load_net(os.path.join(a.root, 'runs_v22/regA_std/best.pt'), 'cpu')
+    n16, s16, _ = load_net(os.path.join(a.root, 'runs_v22/reg_mc16/best.pt'), 'cpu')
     res = json.load(open(a.out)) if os.path.exists(a.out) else {}
     grid = (16, 64, 128)
     st2 = [float(s) for s in a.stage2.split(',') if s]

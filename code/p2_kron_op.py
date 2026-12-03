@@ -1,12 +1,13 @@
 """Table VI, Kronecker rows: the masked Kronecker anchor (rho = 0.25, factors in half precision), alone and with the
-C=16 network trained on it (runs_v21/kron_mc16), paired with the masked per-receive-antenna rows on exactly the frames
+C=16 network trained on it (runs_v22/kron_mc16), paired with the masked per-receive-antenna rows on exactly the frames
 of otfs5.evaluate (seeds crc32((split, 'snr', snr, None, b)), 1,024 frames), networks in bfloat16 on the GPU, with a
 paired frame bootstrap of the difference (2,000 resamples, ratio of frame-averaged linear NMSE).
-  python p2_kron_op.py --out ../results/v21/p2_kron_op.json
+  python p2_kron_op.py --out ../results/v22/p2_kron_op.json
 """
 import argparse
 import json
 import math
+import os
 import zlib
 
 import torch
@@ -18,7 +19,7 @@ from otfs5.layouts import get_layout
 from otfs5.sim import TRAIN_CITIES, UNSEEN_CITIES, Link, PathBank, Scenario
 
 PATHS = '__OTFS_ROOT__/paths'
-RUNS = '__OTFS_ROOT__/runs_v21'
+RUNS = '__OTFS_ROOT__/runs_v22'
 
 
 def boot(a, b, B=2000):
@@ -38,7 +39,7 @@ def main():
     link = Link(layout=get_layout('std'))
     snrs = (10.0, 20.0)
     anc = {'rx': make_anchor('rx0.25', link, 'std', snrs=snrs), 'kron': make_anchor('kron0.25h', link, 'std', snrs=snrs)}
-    nets = {'rx': load_net(f'{RUNS}/rx_mc16/best.pt', dev), 'kron': load_net(f'{RUNS}/kron_mc16/best.pt', dev)}
+    nets = {'rx': load_net(f'{RUNS}/{os.environ.get("P2_RX16", "rx_mc16")}/best.pt', dev), 'kron': load_net(f'{RUNS}/kron_mc16/best.pt', dev)}
     res = dict(n=a.n, anchors='half precision')
     for split in ('test', 'unseen'):
         cities = TRAIN_CITIES if split == 'test' else UNSEEN_CITIES

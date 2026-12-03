@@ -1,6 +1,6 @@
 """Compare the reproduced results with the reference results behind the paper.
 
-  python pipeline/check_results.py            # every file in reference_results/ that also exists in results/v21/
+  python pipeline/check_results.py            # every file in reference_results/ that also exists in results/v22/
 
 For every pair of numbers at the same place in the two JSON files it reports the largest difference.  Values in dB
 (keys with 'db' or 'nmse') are compared in dB, the others relatively.  Retrained networks and a different GPU give

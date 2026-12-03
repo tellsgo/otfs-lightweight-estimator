@@ -1,6 +1,6 @@
 """Fig. 2: anchor NMSE against training frames, measured and predicted.
 Prediction: NMSE(n) = NMSE_inf (1 + d_eff / (n - d)), NMSE_inf fixed from the largest n, d_eff computed on frames.
-  python fig_fs.py ../results/v21/p2_fs_snr20.json ../results/v21/anchor_frames.pdf
+  python fig_fs.py ../results/v22/p2_fs_snr20.json ../results/v22/anchor_frames.pdf
 """
 import json
 import math
@@ -19,9 +19,9 @@ db = lambda x: 10 * math.log10(x)
 lin = lambda x: 10 ** (x / 10)
 plt.rcParams.update({'font.size': 8, 'font.family': 'serif', 'mathtext.fontset': 'cm'})
 fig, ax = plt.subplots(figsize=(3.5, 2.5))
-sty = {'joint': ('Joint anchor', 'C0', 'o', 960, r['deff']['joint']),
-       'rx': ('Shared per-Rx anchor', 'C1', 's', 240, r['deff']['rx']),
-       'kron_z': ('Kronecker anchor', 'C2', '^', None, None)}
+sty = {'joint': ('Joint', 'C0', 'o', 960, r['deff']['joint']),
+       'rx': ('Shared per-Rx', 'C1', 's', 240, r['deff']['rx']),
+       'kron_z': ('Kronecker', 'C2', '^', None, None)}
 for k, (lab, c, m, d, de) in sty.items():
     y = [r['n'][str(n)]['test'][k] for n in ns]
     ax.semilogx(ns, y, m, color=c, ms=3.5, label=lab, lw=0.8, ls='-' if d is None else 'none')
@@ -33,10 +33,10 @@ for k, (lab, c, m, d, de) in sty.items():
 ax.set_xlabel('Training frames $n$')
 ax.set_ylabel('NMSE (dB), 20 dB, test cities')
 lo = min(r['n'][str(n)]['test'][k] for n in ns for k in sty)
-ax.set_ylim(max(lo - 0.3, -18.6), -14.5)
+ax.set_ylim(lo - 0.3, lo + 3.0)        # a 3.3 dB window above the best anchor; the joint anchor at n <= 2048 is off the scale
 ax.grid(True, which='both', lw=0.3, alpha=0.5)
-ax.plot([], [], 'k-', lw=0.9, label=r'Prediction with $d_{\mathrm{eff}}$')
-ax.plot([], [], 'k:', lw=0.9, label=r'Prediction with $d$')
+ax.plot([], [], 'k-', lw=0.9, label=r'Predicted, $d_{\mathrm{eff}}$')
+ax.plot([], [], 'k:', lw=0.9, label=r'Predicted, $d$')
 ax.legend(loc='upper right', fontsize=6.5, frameon=False)
 fig.tight_layout(pad=0.3)
 fig.savefig(sys.argv[2])

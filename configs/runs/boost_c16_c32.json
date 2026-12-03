@@ -3,7 +3,7 @@
  "teacher": null,
  "teacher_steps": "1t:8",
  "kd_alpha": 1.0,
- "out": "runs_v21/boost_c16_c32",
+ "out": "runs_v22/boost_c16_c32",
  "layout": "std",
  "steps": 60000,
  "bs": 64,
@@ -29,5 +29,5 @@
  "scale": 0.00206839871690925,
  "params": 8262720,
  "overhead": 0.0672607421875,
- "stage1": "runs_v21/reg_mc16/best.pt"
+ "stage1": "runs_v22/reg_mc16/best.pt"
 }

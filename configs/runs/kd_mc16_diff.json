@@ -1,9 +1,9 @@
 {
  "mode": "reg",
- "teacher": "runs_v21/diffA_std/best.pt",
+ "teacher": "runs_v22/diffA_std/best.pt",
  "teacher_steps": "1t:4",
  "kd_alpha": 1.0,
- "out": "runs_v21/kd_mc16_diff",
+ "out": "runs_v22/kd_mc16_diff",
  "layout": "std",
  "steps": 40000,
  "bs": 64,

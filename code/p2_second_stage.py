@@ -4,8 +4,8 @@ Runs otfs5.train unchanged, with two more anchor kinds:
                     learns its residual
   --anchor boost    the second network sees the joint anchor and learns the residual of the first network:
                     frames are drawn with the target H - H1 + A, so that otfs5.train's residual H - A is H - H1
-  python p2_second_stage.py --stage1 ../runs_v21/reg_mc16/best.pt --anchor series --mode reg --model_channels 32 \\
-      --attention "" --steps 60000 --lr 2e-4 --val_every 5000 --out ../runs_v21/series_c16_c32
+  python p2_second_stage.py --stage1 ../runs_v22/reg_mc16/best.pt --anchor series --mode reg --model_channels 32 \\
+      --attention "" --steps 60000 --lr 2e-4 --val_every 5000 --out ../runs_v22/series_c16_c32
 pipeline/train_run.py builds this command from configs/runs/{series,boost}_c16_c32.json.
 """
 import os
@@ -33,7 +33,7 @@ def _pop(name):
 
 STAGE1 = _pop('--stage1')
 if STAGE1 is None and '--anchor' in sys.argv and sys.argv[sys.argv.index('--anchor') + 1] in ('series', 'boost'):
-    raise SystemExit('--anchor series or boost needs --stage1 PATH (the first-stage network, e.g. runs_v21/reg_mc16/best.pt)')
+    raise SystemExit('--anchor series or boost needs --stage1 PATH (the first-stage network, e.g. runs_v22/reg_mc16/best.pt)')
 DEV = os.environ.get('OTFS_DEV', 'cuda')
 
 # One joint anchor per process.  --anchor boost needs it twice (training anchor and first stage), which would hold

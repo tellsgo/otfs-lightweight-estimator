@@ -1,8 +1,8 @@
-"""Table IX: the C=16 network on the masked Kronecker anchor (rho = 0.25, single precision, runs_v21/kron_mc16) against
-the same network on the masked shared per-receive-antenna anchor (runs_v21/rx_mc16) and against the full design
-(joint anchor + C=32, runs_v21/regA_std), on one draw of 1,024 frames per point (64 per batch, GPU generator), with a
+"""Table IX: the C=16 network on the masked Kronecker anchor (rho = 0.25, single precision, runs_v22/kron_mc16) against
+the same network on the masked shared per-receive-antenna anchor (runs_v22/rx_mc16) and against the full design
+(joint anchor + C=32, runs_v22/regA_std), on one draw of 1,024 frames per point (64 per batch, GPU generator), with a
 paired 95% frame bootstrap of the Kronecker minus per-receive-antenna differences (2,000 resamples).
-  python p2_kron_net.py --out ../results/v21/p2_kron_net.json
+  python p2_kron_net.py --out ../results/v22/p2_kron_net.json
 """
 import argparse
 import json
@@ -28,7 +28,7 @@ ROOT = '__OTFS_ROOT__'
 @torch.no_grad()
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--net', default='runs_v21/kron_mc16/best.pt'); p.add_argument('--root', default=ROOT)
+    p.add_argument('--net', default='runs_v22/kron_mc16/best.pt'); p.add_argument('--root', default=ROOT)
     p.add_argument('--out', required=True); p.add_argument('--snrs', default='10,20'); p.add_argument('--n', type=int, default=1024)
     a = p.parse_args()
     dev = 'cuda'
@@ -38,8 +38,8 @@ def main():
             'unseen': Scenario(PathBank(P, UNSEEN_CITIES, 'all', device=dev), link)}
     new, nsc, _ = load_net(os.path.join(a.root, a.net), dev)
     ak = make_anchor('kron0.25', link, 'std'); ar = make_anchor('rx0.25', link, 'std'); aj = make_anchor('lmmse', link, 'std')
-    rnet, rsc, _ = load_net(os.path.join(a.root, 'runs_v21/rx_mc16/best.pt'), dev)
-    jnet, jsc, _ = load_net(os.path.join(a.root, 'runs_v21/regA_std/best.pt'), dev)
+    rnet, rsc, _ = load_net(os.path.join(a.root, 'runs_v22/' + os.environ.get('P2_RX16', 'rx_mc16') + '/best.pt'), dev)
+    jnet, jsc, _ = load_net(os.path.join(a.root, 'runs_v22/regA_std/best.pt'), dev)
     est = {'kron_anchor': lambda d: ak(d['Hls'], d['snr_db']), 'rx_anchor': lambda d: ar(d['Hls'], d['snr_db'])}
     est['kron_c16'] = lambda d: regress(new, est['kron_anchor'](d), d['snr_db'], nsc)
     est['rx_c16'] = lambda d: regress(rnet, est['rx_anchor'](d), d['snr_db'], rsc)

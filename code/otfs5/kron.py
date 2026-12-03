@@ -23,7 +23,7 @@ def jcol(delta):
 
 
 class KronAnchorBank:
-    def __init__(self, link, keep=1.0, snrs=SNR_GRID, root='__OTFS_ROOT__/lmmse_v21/kron', paths='__OTFS_ROOT__/paths',
+    def __init__(self, link, keep=1.0, snrs=SNR_GRID, root='__OTFS_ROOT__/lmmse_v22/kron', paths='__OTFS_ROOT__/paths',
                  device=os.environ.get('OTFS_DEV', 'cuda'), n_draws=int(os.environ.get('OTFS_ANCHOR_DRAWS', 16384)),
                  speed_range=(30.0, 500.0), ridge=1e-6, half=False):
         os.makedirs(root, exist_ok=True)

@@ -9,7 +9,7 @@ unseen frames (single precision, ridge 1e-6 of the mean input power, as in the p
   kron_z     as kron with R_yy = A R_h A^H + R_zz, R_zz the empirical moment of z = y - A h (consistent), and rho = 0.25
 A is the known pilot-window operator: window t of receive antenna r reads sum_t' h_rt'[dk, 4(t - t') + dl].
 At the largest n the effective dimensions of Propositions 3 and 4 are computed on separate training-city frames.
-  python p2_fs_sweep.py --snr 20 --ns 1024,2048,4096,8192,16384,32768,65536,131072 --out ../results/v21/p2_fs_snr20.json
+  python p2_fs_sweep.py --snr 20 --ns 1024,2048,4096,8192,16384,32768,65536,131072 --out ../results/v22/p2_fs_snr20.json
 Only paths/ under --root (default: this package) is used.  The statistics are estimated from the frames themselves.
 """
 import argparse

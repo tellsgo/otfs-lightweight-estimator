@@ -1,7 +1,7 @@
 """Does end-to-end CPU latency depend on the network weights?  Times the masked Kronecker estimator with the C=16
 network under trained and random weights of the same architecture, alternating them so that drift of the machine
 does not bias the comparison: 5 rounds, each 5 warm-up calls and the median of 60 timed calls, at 1, 4 and 10 threads.
-  python p2_weight_timing_check.py ../runs_v21/kron_mc16/best.pt ../results/v21/p2_weight_timing_check.json
+  python p2_weight_timing_check.py ../runs_v22/kron_mc16/best.pt ../results/v22/p2_weight_timing_check.json
 """
 import json
 import os

@@ -16,7 +16,7 @@ from otfs5.diffusion import alphas_for, ddim_sample, regress
 from otfs5.evaluate import load_net
 from otfs5.layouts import get_layout
 from otfs5.sim import TRAIN_CITIES, UNSEEN_CITIES, Link, PathBank, Scenario, nmse_db
-dev = os.environ.get('OTFS_DEV', 'cuda'); PATHS = '__OTFS_ROOT__/paths'; R = '__OTFS_ROOT__/runs_v21'; OUT = sys.argv[1]
+dev = os.environ.get('OTFS_DEV', 'cuda'); PATHS = '__OTFS_ROOT__/paths'; R = '__OTFS_ROOT__/runs_v22'; OUT = sys.argv[1]
 link = Link(layout=get_layout('std'))
 scens = {'test': Scenario(PathBank(PATHS, TRAIN_CITIES, 'test', device=dev), link),
          'unseen': Scenario(PathBank(PATHS, UNSEEN_CITIES, 'all', device=dev), link)}
@@ -36,7 +36,7 @@ with torch.no_grad():
     # (1) teacher and (4) complete estimators
     anc = AnchorBank(link, 'std', snrs=(0.0, 10.0, 20.0))
     dn, dsc, dcfg = load_net(f'{R}/diffA_std/best.pt'); ab = alphas_for(dcfg.get('schedule', 'cosine')).to(dev)
-    r32 = load_net(f'{R}/regA_std/best.pt'); rx16 = load_net(f'{R}/rx_mc16/best.pt')
+    r32 = load_net(f'{R}/regA_std/best.pt'); rx16 = load_net(f'{R}/{os.environ.get("P2_RX16", "rx_mc16")}/best.pt')
     arx = make_anchor('rx0.25', link, 'std', snrs=(10.0, 20.0))
     out = res.setdefault('teacher_and_operating_point', {})
     for sp in scens:

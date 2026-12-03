@@ -59,4 +59,4 @@ for snr in (10.0, 20.0):
         out[sp] = {k: 10 * math.log10(torch.cat(v).mean().item()) for k, v in e.items()}
         print(f'snr{snr:g}', sp, 'lambda %.3g' % lam, {k: round(v, 2) for k, v in out[sp].items()}, flush=True)
     del W; torch.cuda.empty_cache()
-json.dump(res, open('__OTFS_ROOT__/results/v21/p2_ablation.json', 'w'), indent=1)
+json.dump(res, open('__OTFS_ROOT__/results/v22/p2_ablation.json', 'w'), indent=1)

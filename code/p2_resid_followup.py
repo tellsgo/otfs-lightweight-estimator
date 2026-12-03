@@ -1,7 +1,7 @@
 """Section III-B: where the learnable structure of the anchor residual sits (energy outside the pilot windows, by
 thirds of the frames) and whether the heavy tail after the network is carried by a few frames.  CPU only, the frames
 of p2_residual.py.
-  python p2_resid_followup.py --out ../results/v21/p2_resid_followup.json
+  python p2_resid_followup.py --out ../results/v22/p2_resid_followup.json
 """
 import argparse
 import json
@@ -40,7 +40,7 @@ def main():
     P = os.path.join(a.root, 'paths')
     scen = {'test': Scenario(PathBank(P, TRAIN_CITIES, 'test', device='cpu'), link),
             'unseen': Scenario(PathBank(P, UNSEEN_CITIES, 'all', device='cpu'), link)}
-    net, sc, _ = load_net(os.path.join(a.root, 'runs_v21/regA_std/best.pt'), 'cpu')
+    net, sc, _ = load_net(os.path.join(a.root, 'runs_v22/regA_std/best.pt'), 'cpu')
     wm = link.window_mask('cpu')                                   # [nt, N, M], link (r, t) uses window t
     res = {}
     for snr in [float(s) for s in a.snrs.split(',')]:

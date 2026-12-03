@@ -3,7 +3,7 @@
  "teacher": null,
  "teacher_steps": "1t:8",
  "kd_alpha": 1.0,
- "out": "runs_v21/diffS_std",
+ "out": "runs_v22/diffS_std",
  "layout": "std",
  "steps": 60000,
  "bs": 64,

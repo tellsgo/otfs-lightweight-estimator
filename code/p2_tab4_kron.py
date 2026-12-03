@@ -8,7 +8,7 @@ sum_t' h_rt'[k, 4(t - t') + l]), and R_yy = A R_h A^H + R_zz with R_zz the sampl
 z = y - A h.  It is applied in factored form: v = R_yy^-1 y, gather A^H v onto the 420 bins of every link, mix the
 links with S, multiply by the 420 columns of D.  Weights per SNR: 8,192 x 420 + 960 x 960 + 16 x 16 complex.
 
-  python p2_tab4_kron.py --out ../results/v21/p2_kron_tab4.json
+  python p2_tab4_kron.py --out ../results/v22/p2_kron_tab4.json
 """
 import argparse
 import json
@@ -23,7 +23,7 @@ from otfs5.layouts import get_layout
 from otfs5.sim import TRAIN_CITIES, UNSEEN_CITIES, Link, PathBank, Scenario
 
 PATHS = '__OTFS_ROOT__/paths'
-CACHE = '__OTFS_ROOT__/lmmse_v21/p2_kron'
+CACHE = '__OTFS_ROOT__/lmmse_v22/p2_kron'
 NR = NT = 4; N, M = 64, 128; F = N * M; KMAX, LMAX = 7, 3
 DK = torch.arange(-KMAX, KMAX + 1); DL = torch.arange(0, LMAX + 1); LJ = torch.arange(-12, 16)
 J = ((DK[:, None] % N) * M + (LJ[None, :] % M)).flatten()       # window bins and their shifts by up to 3 pilot spacings

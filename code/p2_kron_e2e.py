@@ -3,7 +3,7 @@ in one run so that the whole column shares one condition, measured as p2_e2e.py 
 the grid, network and final sum, random anchor weights of the right size, median of 60 timed calls after 5 warm-up calls, best of 1, 4 and
 10 threads, single precision.  The networks have random weights of the C=32/16/8 architectures (time does not depend
 on them).
-  python p2_kron_e2e.py ../results/v21/p2_kron_e2e_cpu.json
+  python p2_kron_e2e.py ../results/v22/p2_kron_e2e_cpu.json
 """
 import json
 import os

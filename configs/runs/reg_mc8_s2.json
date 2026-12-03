@@ -3,7 +3,7 @@
  "teacher": null,
  "teacher_steps": "1t:8",
  "kd_alpha": 1.0,
- "out": "runs_v21/reg_mc8_s2",
+ "out": "runs_v22/reg_mc8_s2",
  "layout": "std",
  "steps": 40000,
  "bs": 64,

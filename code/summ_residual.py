@@ -1,5 +1,5 @@
 """Print the residual-test JSON (Table I) as one row per (stage, SNR, split).
-  python summ_residual.py ../results/v21/p2_residual.json
+  python summ_residual.py ../results/v22/p2_residual.json
 """
 import json
 import sys

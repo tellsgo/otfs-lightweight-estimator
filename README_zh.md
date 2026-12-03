@@ -1,8 +1,10 @@
-# Cost Analysis of Anchored MIMO-OTFS Channel Estimators: Residual Structure, Finite-Sample Anchors and Small Networks
+# Structured Linear Anchors for Learned MIMO-OTFS Channel Estimation: A Finite-Sample Analysis
 
 English: [README.md](README.md)
 
-锚定式MIMO-OTFS信道估计器由线性LMMSE锚点和细化网络组成。本文问两件事：网络还能学到什么，权重存在哪里。联合锚点的残差重尾，网络能预测其中很大一部分。网络之后，线性预测器和小感知机几乎预测不出东西，但在较小网络之后再接一个网络，仍能再好最多0.59 dB。一步trailing扩散胜过默认的五步，同架构的回归网络又胜过二者，知识蒸馏没有一致收益。存储在锚点上，锚点是样本估计，它的超额误差由有效维数决定，重尾会抬高有效维数。各接收天线共享的锚点和可分离的Kronecker锚点都能把它降下来。Kronecker锚点配2.8M参数的网络，权重字节比联合锚点配8.3M参数网络少58倍。
+锚定式MIMO-OTFS信道估计器先用线性LMMSE锚点给出初估，再用神经网络细化。本文回答三个问题：线性锚点要多少训练帧，结构化锚点为什么要得少，网络在锚点之上还要学什么。结论：存储几乎全在锚点，而锚点是样本估计；它的超额误差由一个有效维数决定，重尾信道把联合锚点的有效维数推到输入维数的1.44倍，理论预测与仿真吻合。逐接收天线处理并共享一张图，有效维数降6.9倍（两项没有分开），权重少16倍，到262,144帧仍看不出联合锚点占优。锚点残差有二阶以外的结构：网络能预测其43–67%，而用8倍训练帧重拟线性锚点只拿回约8%。Kronecker锚点配2.8M参数网络，比联合锚点配8.3M网络少存58倍，20 dB下测试城市差0.57 dB、未见城市差0.78 dB；它与共享锚点之差分不开训练波动，按存储推荐。 仓库同时保存arXiv长版的实验（蒸馏、扩散采样器、第二级网络）。
+
+本版为v22（release v1.2）。`code/otfs5/sim.py`曾把线性的径功率当成dB读入，使每条径幅度相同，修复后全部网络重训、全部结果重算；时延文件除外，计时用随机权重，与信道无关。
 
 
 ## 目录
@@ -14,7 +16,7 @@ English: [README.md](README.md)
 | `configs/runs/` | 本文每个网络的训练配置（原始训练时保存的config.json） |
 | `pipeline/` | 一键运行的步骤：`train_run.py`训练，`steps.sh`评估，`check_results.py`对比 |
 | `reference_results/` | 论文里数字的出处（原始结果），用于对比你复现的结果 |
-| `results/v21/`，`runs_v21/`，`lmmse_v21/` | 运行后生成：结果、网络、LMMSE锚点 |
+| `results/v22/`，`runs_v22/`，`lmmse_v22/` | 运行后生成：结果、网络、LMMSE锚点 |
 
 ## 环境
 
@@ -30,7 +32,7 @@ pip install -r requirements.txt
 
 ```
 bash run_all.sh smoke    # 先做环境检查：GPU上几分钟；没有GPU时加 OTFS_DEV=cpu，约半小时
-bash run_all.sh weights  # 下载论文训练好的网络（397 MB，GitHub release），之后 eval、check 不必训练
+bash run_all.sh weights  # 下载论文训练好的网络（469 MB，GitHub release），之后 eval、check 不必训练
 bash run_all.sh          # 完整复现：训练全部网络，跑全部评估，最后和论文数字对比
 ```
 
@@ -40,15 +42,15 @@ bash run_all.sh          # 完整复现：训练全部网络，跑全部评估�
 CUDA_VISIBLE_DEVICES=0 PY=~/miniconda3/envs/otfs/bin/python bash run_all.sh
 ```
 
-中断后重新运行同一条命令即可：训练好的网络（目录里有`DONE`）和已有的结果会自动跳过，训练到一半的网络从`last.pt`继续。某一步评估失败不会中断其余步骤：`eval`会报告它、继续跑完剩下的步骤，并在最后列出全部失败项（日志在`results/v21/`）。长任务请放在`tmux`或`screen`里跑。
+中断后重新运行同一条命令即可：训练好的网络（目录里有`DONE`）和已有的结果会自动跳过，训练到一半的网络从`last.pt`继续。某一步评估失败不会中断其余步骤：`eval`会报告它、继续跑完剩下的步骤，并在最后列出全部失败项（日志在`results/v22/`）。长任务请放在`tmux`或`screen`里跑。
 
 ## 需要的算力
 
-本文共训练24个网络，按每步约0.5秒估计，单卡训练约150 GPU小时，另加锚点构建和评估若干小时；用`run_all.sh weights`可免去训练，只需评估，但锚点构建和全部评估仍要若干GPU小时、占数十GB硬盘。LMMSE锚点按信噪比网格缓存在`lmmse_v21/`，可能占用数十GB硬盘，构建联合锚点时显存建议不少于48 GB。训练`boost_c16_c32`时要同时放下联合锚点和一个C=32网络，约10 GB显存。第IV、V节的CPU步骤（残差结构、训练帧数扫描）用16线程要跑数小时，内存最多约30 GB。
+本文共训练30个网络（24个首训加6个重训），按每步约0.5秒估计，单卡训练约190 GPU小时，另加锚点构建和评估若干小时；用`run_all.sh weights`可免去训练，只需评估，但锚点构建和全部评估仍要若干GPU小时、占数十GB硬盘。LMMSE锚点按信噪比网格缓存在`lmmse_v22/`，可能占用数十GB硬盘，构建联合锚点时显存建议不少于48 GB。训练`boost_c16_c32`时要同时放下联合锚点和一个C=32网络，约10 GB显存。第IV、V节的CPU步骤（残差结构、训练帧数扫描）用16线程要跑数小时，内存最多约30 GB。
 
 ## 结果与论文的对应
 
-| 论文内容 | 脚本（`code/`） | 结果文件（`results/v21/`，参考值在`reference_results/`） |
+| 论文内容 | 脚本（`code/`） | 结果文件（`results/v22/`，参考值在`reference_results/`） |
 |---|---|---|
 | 表I，仿真参数（只汇集正文已有数值） | — | — |
 | 表II，锚点之后和网络之后的残差结构（CPU） | p2_residual.py，residual_test.py（用summ_residual.py打印） | p2_residual.json |
@@ -67,6 +69,9 @@ CUDA_VISIBLE_DEVICES=0 PY=~/miniconda3/envs/otfs/bin/python bash run_all.sh
 | 表IX的Kronecker行与时延列（所有行同一次运行测得） | p2_kron_op.py，p2_kron_e2e.py，p2_weight_timing_check.py | p2_kron_op.json，p2_kron_e2e_cpu.json（参考：p2_kron_e2e_m5_run2.json），p2_weight_timing_check.json |
 | 表X，掩蔽Kronecker锚点上的C=16网络，对比共享逐接收天线锚点和完整设计 | p2_kron_net.py | p2_kron_net.json |
 | 半精度锚点检查 | fp16_check.py | fp16_anchor_check.txt |
+| 局限一节，30次训练的判据 | pipeline/judge_runs.py | judge_runs.json |
+| 局限一节，每个回归网络对比自身输入（CPU） | p2_survival.py | p2_survival.json |
+| 上面各项改用首训网络的对照 | 同上 | p2_rx_first.json，p2_kron_op_first.json，p2_kron_net_first.json，p2_r3_first.json，p2_second_stage_first.json，p2_seeds_first.json，p2_seeds_c8_first.json |
 
 `bash run_all.sh check`会逐个文件比较你的结果和参考值，列出最大差值。重新训练的网络和不同的GPU会带来小差异，一般在百分之几到十分之一dB，论文的结论不应改变。
 
@@ -75,9 +80,9 @@ CUDA_VISIBLE_DEVICES=0 PY=~/miniconda3/envs/otfs/bin/python bash run_all.sh
 - 每个结果对应的命令都在`pipeline/steps.sh`里，按论文顺序排列，可以单独复制出来运行。
 - 带`(CPU)`的步骤按论文的做法在CPU上运行（`OTFS_DEV=cpu`）。CPU和GPU的随机数生成器不同，抽到的测试帧也不同，所以这些步骤要和CPU的参考值比。
 - 论文中的CPU时延是在Apple M5笔记本上测的。你的机器测出的毫秒数会不同，要看的是各方案之间的比值。
-- `reference_results/p2_kron_net.json`中的`joint_c32`（完整设计）来自同一评估在同一GPU、同一组帧上的另一次运行。`p2_kron_net.py`在一次运行中算出所有行。
 - 参考文件中原来指向原始机器上文件的字段，已改为本仓库中的对应路径，数字不变。
-- 因计算服务器中断，`series_c16_c32`分两段、`boost_c16_c32`分三段训练完成。`boost_c16_c32`的60,000步中最后5,000步换了GPU。第55,000步的权重与最终权重在`p2_second_stage.json`的帧上相差不超过0.004 dB。
+- 30次训练中有10次按论文的训练判据没有离开损失的初始平台（`pipeline/judge_runs.py`，判据在看到最初几次失败后定下，只看训练损失）。每个失败的首训换种子3重训一次（`configs/runs/*_s3.json`），其中4个重训仍失败。论文的表用通过判据的网络和重训网络，`*_first.json`参考文件给出用首训网络的同一组评估。30个网络都在权重发布包里。
+- 时延文件（`p2_latency_gpu.json`、`p2_latency_cpu_m5.json`、`p2_e2e_cpu_m5.json`、`p2_kron_e2e_m5_run2.json`、`p2_weight_timing_check.json`）沿用第一版，计时与训练出的数值和信道无关。
 - 路径数据来自DeepMIMO v3数据集（ITA 2019），使用时请引用。
 
 ## 许可

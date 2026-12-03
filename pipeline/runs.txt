@@ -23,3 +23,9 @@ diffA_std_s1
 diffA_std_s2
 series_c16_c32
 boost_c16_c32
+rx_mc16_s3
+rx_mc8_s3
+reg_mc8_s3
+kd_mc16_reg_s3
+kd_mc8_reg_s3
+boost_c16_c32_s3
